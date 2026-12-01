@@ -1,0 +1,5 @@
+﻿event_id,event_name,event_type,mineral,detected_by_energy_grid_stress,first_energy_alert_month,energy_signal_available_at,peak_grid_stress_score,naive_total_gen_z_at_peak,hydro_share_z_at_peak,eu_import_trough_month,eu_import_trough_tonnes,eu_import_trough_z_mad,physical_lead_days,net_lead_before_eu_arrival_days,net_info_lead_before_eurostat_pub_days
+EVT-2021-MG-FUGU,Crise Dual-Control & Charbon Shaanxi/Fugu (Sept.-Nov. 2021),energy_curtailment_shock,Magnesium,True,2021-09,2021-10-25,2.01,-2.01,-0.65,2021-10,4939.3,-0.16,31.0,6.0,51.0
+EVT-2021-W-RATIONING,Rationnement électrique automne 2021 Jiangxi/Hunan/Fujian (Sept.-Déc. 2021),energy_curtailment_shock,Tungsten,True,2021-10,2021-11-25,2.58,-0.58,-2.67,2021-12,36.0,-1.2,61.0,36.0,81.0
+EVT-2022-YANGTZE-DROUGHT,Sécheresse & canicule extrême du bassin du Yangtsé (Août-Oct. 2022),hydro_drought_grid_stress,Tungsten,True,2022-08,2022-09-25,2.47,-0.63,-2.56,2022-08,17.0,-1.12,0.0,-25.0,20.0
+EVT-2025-W-EXPORT-CONTROLS,Contrôles chinois à l'exportation sur le tungstène / APT (2025-2026 — choc non énergétique),regulatory_export_control_non_energy,Tungsten,False,none,none,1.38,-0.29,-1.43,2025-11,1.0,-1.13,,,

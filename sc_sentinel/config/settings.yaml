@@ -1,0 +1,43 @@
+project_name: sc-sentinel
+country_iso3: CHN
+country_name: China
+
+paths:
+  user_facilities: config/user_china_tungsten_facilities.csv
+  user_magnesium_facilities: config/user_china_magnesium_facilities.csv
+  user_dysprosium_facilities: config/user_china_dysprosium_facilities.csv
+  usgs_pilot_mines: config/usgs_tungsten_mines_2026.csv
+  poc_cv_sites_catalog: config/poc_cv_sites_validated.csv
+  usgs_gdb: data/raw/usgs/china_minerals_infrastructure.gdb
+  usgs_power_layer: null
+  raw_osm: data/raw/osm/osm_power_assets.json
+  raw_ember: data/raw/ember/china_monthly_electricity.csv
+  raw_climate_trace_assets: data/raw/climate_trace/china_power_assets.json
+  processed_climate_trace_monthly: data/processed/climate_trace_nearby_emissions_monthly.csv
+  tungsten_production: data/raw/tungsten/tungsten_production_monthly.csv
+  output_dir: data/processed
+
+spatial:
+  osm_search_radius_km: 100
+  climate_trace_radius_km: 150
+  analysis_radii_km: [25, 50, 100, 150]
+  max_climate_trace_detail_assets: 150
+
+sources:
+  ember_china_monthly_url: https://files.ember-energy.org/public-downloads/generation/outputs/release_chn_subnational_generation_monthly.csv
+  climate_trace_base_url: https://api.climatetrace.org/v7
+  climate_trace_sector: power
+  climate_trace_gas: co2e_100yr
+  climate_trace_start: "2021-01-01"
+  climate_trace_end: "2026-10-31"
+  climate_trace_assets_year: 2026
+  climate_trace_page_size: 100
+  overpass_url: https://overpass-api.de/api/interpreter
+
+analysis:
+  minimum_months_for_correlation: 18
+  lags_months: [0, 1, 2, 3, 4, 5, 6]
+  transforms: [levels, monthly_pct_change, yoy_pct_change]
+  # Les différences mensuelles et annuelles sont comparées séparément pour réduire les faux liens dus aux tendances.
+  compare_level_series: true
+  compare_monthly_differences: true

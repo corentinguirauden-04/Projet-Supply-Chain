@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supply Chain Sentinel v3 — Observatoire Mondial des Métaux Critiques</title>
+  <link rel="stylesheet" href="vendor/leaflet.css?v=3.0.2" />
+  <script src="vendor/leaflet.js?v=3.0.2"></script>
+  <script src="sc_sentinel_data.js?v=3.0.2"></script>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #080d1a;
+      --surface: #10182b;
+      --surface-2: #16213a;
+      --surface-hover: #1d2b4c;
+      --border: #253457;
+      --text: #edf2ff;
+      --muted: #94a3c4;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --gold: #f59e0b;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --chart-bg: #0b1222;
+      --grid-line: #1d2a49;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-hover: #eef2f6;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #52637c;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --gold: #d97706;
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+      --pink: #db2777;
+      --chart-bg: #fbfdff;
+      --grid-line: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: #fff; font-weight: 900; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      letter-spacing: -0.02em;
+    }
+    h1 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .subtitle { font-size: 11.5px; color: var(--muted); }
+
+    /* Navigation 4 onglets */
+    .nav-tabs {
+      display: flex; gap: 4px; background: var(--surface-2);
+      padding: 4px; border-radius: 10px; border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      background: transparent; color: var(--muted); border: 0;
+      padding: 7px 13px; border-radius: 7px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-hover); }
+    .nav-tab.active { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff; border: 1px solid #38bdf8;
+    }
+    .btn-primary:hover { filter: brightness(1.1); color: #fff; }
+
+    /* Barre de contexte persistante (Métal + Crises + Temps) */
+    .context-strip {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .context-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .metal-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .metal-pill {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .metal-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .shortcuts-wrap { display: flex; align-items: center; gap: 6px; overflow-x: auto; max-width: 100%; }
+    .crisis-chip {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .crisis-chip:hover { border-color: var(--warn); }
+    .crisis-chip.active { background: rgba(239, 68, 68, 0.18); border-color: var(--danger); color: var(--danger); font-weight: 700; }
+
+    .time-row {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+    }
+    .month-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 17px; font-weight: 800; color: var(--accent);
+      min-width: 86px; text-align: center;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    /* Conteneur d'onglets */
+    .tab-pane { display: none; padding: 16px 22px 28px 22px; max-width: 1680px; margin: 0 auto; }
+    .tab-pane.active { display: block; }
+
+    .grid-2-wide { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+    .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 1180px) {
+      .grid-2-wide, .grid-2-eq, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+      background: rgba(127, 127, 127, 0.03);
+    }
+    .card-title { font-size: 13.5px; font-weight: 700; }
+    .card-body { padding: 14px 16px; }
+
+    /* KPI Strip */
+    .kpi-grid-5 {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    @media (max-width: 1000px) { .kpi-grid-5 { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      padding: 11px 14px; box-shadow: var(--shadow);
+    }
+    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi-val {
+      font-size: 21px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, monospace;
+      margin-top: 3px;
+    }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .badge-status { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+    .st-ELEVE_CORROBORE { background: rgba(239, 68, 68, 0.18); color: var(--danger); border: 1px solid var(--danger); }
+    .st-PRE_ALERTE_MONOSOURCE { background: rgba(245, 158, 11, 0.18); color: var(--warn); border: 1px solid var(--warn); }
+    .st-VIGILANCE { background: rgba(234, 179, 8, 0.16); color: var(--warn); border: 1px solid var(--warn); }
+    .st-CALME { background: rgba(16, 185, 129, 0.16); color: var(--ok); border: 1px solid var(--ok); }
+
+    .story-banner {
+      margin-bottom: 14px; padding: 11px 15px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      font-size: 12.5px; display: none;
+    }
+    .story-banner strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+
+    /* Map Controls */
+    .filter-bar {
+      padding: 8px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 7px; align-items: center; font-size: 11.5px;
+    }
+    .filter-bar input[type="text"], .filter-bar select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 8px; font-size: 11.5px; outline: none;
+    }
+    .filter-bar input[type="text"]:focus, .filter-bar select:focus { border-color: var(--accent); }
+    #map { width: 100%; height: 485px; background: var(--chart-bg); }
+    .map-legend {
+      padding: 8px 14px; font-size: 11px; color: var(--muted);
+      display: flex; flex-wrap: wrap; gap: 13px; align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .diamond-ico {
+      display: inline-block; width: 9px; height: 9px; transform: rotate(45deg);
+      margin-right: 6px; vertical-align: middle; border: 1.5px solid #fff;
+    }
+
+    /* Charts */
+    .chart-toolbar {
+      padding: 8px 14px 4px 14px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 8px; font-size: 11px;
+    }
+    .ov-chip {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .ov-chip.on { border-color: currentColor; background: var(--surface-hover); opacity: 1; }
+    canvas.ts-canvas { width: 100%; display: block; cursor: crosshair; }
+
+    #chartTooltip {
+      position: fixed; pointer-events: none; z-index: 9999;
+      background: var(--surface); border: 1px solid var(--accent);
+      border-radius: 10px; padding: 10px 12px; font-size: 11.5px; min-width: 245px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); display: none;
+    }
+
+    /* Dossier & CART SVG */
+    .contrib-bar {
+      height: 15px; width: 100%; border-radius: 999px; overflow: hidden;
+      display: flex; background: var(--surface-2); border: 1px solid var(--border);
+      margin: 7px 0 9px 0;
+    }
+    .contrib-seg { height: 100%; transition: width 0.25s ease; }
+    .contrib-legend { display: flex; flex-wrap: wrap; gap: 11px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+    .why-bullet {
+      padding: 8px 11px; border-radius: 8px; margin-bottom: 7px; font-size: 12.2px;
+      background: var(--surface-2); border-left: 3.5px solid var(--accent);
+    }
+    .why-bullet.lvl-high { border-left-color: var(--danger); }
+    .why-bullet.lvl-medium { border-left-color: var(--warn); }
+    .why-bullet.lvl-low { border-left-color: var(--ok); }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px;
+      border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+      margin-bottom: 7px; font-size: 12.2px; cursor: pointer;
+    }
+    .check-item.done { opacity: 0.6; text-decoration: line-through; border-color: var(--ok); }
+    .check-item input { margin-top: 3px; accent-color: var(--ok); }
+
+    /* Tables */
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.data-table th, table.data-table td {
+      padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left;
+    }
+    table.data-table th {
+      color: var(--muted); font-weight: 700; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.03em; background: var(--surface-2); position: sticky; top: 0;
+    }
+    table.data-table tbody tr:hover { background: var(--surface-hover); }
+
+    .news-item {
+      padding: 9px 11px; border-radius: 8px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 8px; font-size: 12px;
+    }
+    .news-item a { color: var(--text); text-decoration: none; font-weight: 700; }
+    .news-item a:hover { color: var(--accent); text-decoration: underline; }
+    .news-meta { margin-top: 4px; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+
+    .dep-bar-bg {
+      height: 11px; background: var(--surface-2); border-radius: 999px; overflow: hidden;
+      border: 1px solid var(--border); margin: 6px 0;
+    }
+    .dep-bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); }
+
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo">SC</div>
+    <div>
+      <h1>Supply Chain Sentinel <span style="color:var(--accent);font-weight:700;">v3.0</span></h1>
+      <div class="subtitle">Observatoire Mondial des Métaux Critiques · 162 sites · 4 capteurs amont · Prix €/t &amp; Arbre CART</div>
+    </div>
+  </div>
+
+  <nav class="nav-tabs" id="mainNav">
+    <button class="nav-tab active" data-tab="control">🗺️ Tour de Contrôle</button>
+    <button class="nav-tab" data-tab="dossier">🌳 Enquête &amp; Arbre CART</button>
+    <button class="nav-tab" data-tab="sourcing">🌍 Sourcing Mondial (162)</button>
+    <button class="nav-tab" data-tab="validation">🎯 Validation &amp; Méthode</button>
+  </nav>
+
+  <div class="header-actions">
+    <button class="btn" id="themeToggleBtn" title="Basculer Thème Clair / Sombre">☀️ Mode Clair</button>
+    <button class="btn btn-primary" id="exportPdfBtn">📄 Fiche d'Enquête (PDF)</button>
+  </div>
+</header>
+
+<div class="context-strip">
+  <div class="context-row">
+    <div class="metal-pills">
+      <button class="metal-pill active" data-mineral="Magnesium">Magnésium (Mg · 44 sites)</button>
+      <button class="metal-pill" data-mineral="Tungsten">Tungstène (W · 59 sites)</button>
+      <button class="metal-pill" data-mineral="Dysprosium">Dysprosium (Dy · 59 sites)</button>
+    </div>
+    <div class="shortcuts-wrap" id="shortcutsBar">
+      <span style="font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap;">⚡ Crises :</span>
+    </div>
+  </div>
+  <div class="time-row">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button class="btn" id="prevBtn">◀ -1m</button>
+      <button class="btn" id="playBtn">▶ Lecture</button>
+      <button class="btn" id="nextBtn">+1m ▶</button>
+      <div class="month-badge" id="monthLabel">2026-10</div>
+    </div>
+    <input type="range" id="timeSlider" min="0" max="93" value="93" />
+    <div style="font-size:11.5px;color:var(--muted);white-space:nowrap;" id="globalStatusHint">
+      Historique 2019–2026 synchronisé sur tous les onglets
+    </div>
+  </div>
+</div>
+
+<!-- ================= ONGLET 1 : TOUR DE CONTRÔLE ================= -->
+<section class="tab-pane active" id="tab-control">
+  <div class="story-banner" id="storyBanner">
+    <strong id="storyTitle"></strong>
+    <span id="storyText"></span>
+  </div>
+
+  <div class="kpi-grid-5">
+    <div class="kpi-card">
+      <div class="kpi-lbl">Note Risque Filière (Chine)</div>
+      <div class="kpi-val" id="kpiRisk">-- / 100</div>
+      <div class="kpi-sub"><span class="badge-status st-CALME" id="alertBadge">CALME</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Règle Arbre CART (Choc 1–3m)</div>
+      <div class="kpi-val" id="kpiCartProb">-- %</div>
+      <div class="kpi-sub" id="kpiCartSplit">Vol: --% · Prix: --%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Confiance (Noisy-OR)</div>
+      <div class="kpi-val" id="kpiConf">--</div>
+      <div class="kpi-sub" id="kpiCorrob">0 / 4 capteurs en alerte</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Quantité livrée UE (mois t)</div>
+      <div class="kpi-val" id="kpiDelivered">-- t</div>
+      <div class="kpi-sub" id="kpiDelivDelta">--</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Prix unitaire réel UE (Eurostat)</div>
+      <div class="kpi-val" id="kpiPrice" style="color:var(--gold);">-- €/t</div>
+      <div class="kpi-sub" id="kpiChinaShare">Part Chine : -- %</div>
+    </div>
+  </div>
+
+  <div class="grid-2-wide">
+    <!-- Carte mondiale -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Carte Mondiale des Sites <span id="siteCountBadge" style="color:var(--accent);font-weight:700;margin-left:5px;"></span></span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn" id="focusWorldBtn">🌍 Monde</button>
+          <button class="btn" id="focusChinaBtn">🇨🇳 Chine</button>
+          <button class="btn" id="focusEuBtn">🇪🇺 Europe</button>
+          <button class="btn" id="satLayerBtn">Fond : Sombre</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="siteSearchInput" placeholder="🔎 Usine ou pays..." style="width:140px;" />
+        <select id="scopeFilterSel">
+          <option value="all">Chine + Hors-Chine</option>
+          <option value="china">Chine seule (4 capteurs)</option>
+          <option value="nonchina">Hors-Chine seul (Alternatives)</option>
+        </select>
+        <select id="riskFilterSel">
+          <option value="all">Tous risques</option>
+          <option value="high">Élevé (&ge; 60)</option>
+          <option value="warn">Vigilance+ (&ge; 35)</option>
+        </select>
+        <select id="provFilterSel"><option value="all">Toutes régions</option></select>
+        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;color:var(--muted);">
+          <input type="checkbox" id="showLinksToggle" checked /> Corridors ports
+        </label>
+        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;color:var(--muted);">
+          <input type="checkbox" id="showAllSitesToggle" /> 3 métaux (162)
+        </label>
+      </div>
+      <div id="map"></div>
+      <div class="map-legend">
+        <span><i class="dot" style="background:#10b981;"></i>Calme (&lt;35)</span>
+        <span><i class="dot" style="background:#f59e0b;"></i>Vigilance (35–59)</span>
+        <span><i class="dot" style="background:#ef4444;"></i>Risque Élevé (&ge;60)</span>
+        <span><i class="diamond-ico" style="background:#38bdf8;"></i>Site Hors-Chine (Alternative)</span>
+        <span><i class="dot" style="background:#a855f7;border-radius:2px;"></i>Polygone Satellite OSM</span>
+      </div>
+    </div>
+
+    <!-- Double graphe Amont + Volume & Prix €/t -->
+    <div class="card" style="display:flex;flex-direction:column;">
+      <div class="card-header">
+        <span class="card-title">Risque Amont vs Livraisons UE (Tonnes &amp; Prix €/t)</span>
+        <button class="btn" id="jumpDossierBtn" style="font-size:11px;">🌳 Voir l'arbre CART &amp; l'enquête →</button>
+      </div>
+
+      <div class="chart-toolbar">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+          <span style="color:var(--muted);font-weight:700;">Capteurs :</span>
+          <button class="ov-chip" data-ov="energy" style="color:#38bdf8;">⚡ Énergie</button>
+          <button class="ov-chip" data-ov="sat" style="color:#a855f7;">🛰️ Satellite</button>
+          <button class="ov-chip" data-ov="port" style="color:#10b981;">⚓ Ports</button>
+          <button class="ov-chip" data-ov="press" style="color:#ec4899;">📰 Presse</button>
+        </div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+          <button class="btn active" data-zoom="all" style="padding:3px 7px;font-size:11px;">2019–26</button>
+          <button class="btn" data-zoom="2021-2022" style="padding:3px 7px;font-size:11px;">2021–22</button>
+          <button class="btn" data-zoom="2024-2026" style="padding:3px 7px;font-size:11px;">2024–26</button>
+          <button class="btn" data-zoom="last12" style="padding:3px 7px;font-size:11px;">12m</button>
+        </div>
+      </div>
+
+      <div style="padding:4px 14px 10px 14px;">
+        <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:2px;">
+          <span><strong>Haut :</strong> Note Risque Amont SC Sentinel (/100) — seuil 60</span>
+          <span style="color:var(--muted);">Survoler pour détails · Cliquer pour dater</span>
+        </div>
+        <canvas id="riskCanvas" class="ts-canvas" style="height:175px;"></canvas>
+
+        <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between;margin:9px 0 2px 0;">
+          <span><strong>Bas :</strong> <span style="color:var(--accent);">■ Tonnes UE</span> · <span style="color:var(--gold);">— Prix réel €/t</span> · <span style="opacity:0.75;">- - Médiane</span></span>
+          <span id="euLabelSpan" style="color:var(--accent);"></span>
+        </div>
+        <canvas id="deliveryCanvas" class="ts-canvas" style="height:175px;"></canvas>
+      </div>
+
+      <!-- Mini inspecteur rapide du site cliqué -->
+      <div style="border-top:1px solid var(--border);padding:10px 14px;background:var(--surface-2);" id="quickSiteBox">
+        <div style="font-size:11.5px;color:var(--muted);">💡 Cliquez sur un site sur la carte pour inspecter son historique `2019–2026` et sa méthode de notation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ONGLET 2 : ENQUÊTE & ARBRE DE DÉCISION CART ================= -->
+<section class="tab-pane" id="tab-dossier">
+  <!-- Arbre CART SVG pleine largeur -->
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-header">
+      <div>
+        <span class="card-title">🌳 Arbre de Décision Interprétable (CART) — Décomposition Volume vs Prix (€/t)</span>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px;" id="cartTargetDesc"></div>
+      </div>
+      <div id="cartActiveBadge" style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent);"></div>
+    </div>
+    <div class="card-body">
+      <div id="activeRuleSummary" style="padding:10px 14px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px;font-size:12.5px;"></div>
+      <div style="width:100%;overflow-x:auto;">
+        <svg id="cartSvg" viewBox="0 0 1120 415" style="width:100%;min-width:860px;height:auto;display:block;"></svg>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:11.5px;color:var(--muted);">
+        <span>Chemin <strong style="color:var(--accent);">surligné en bleu/rouge</strong> = règle active pour <strong id="cartPathMonth"></strong>. Chaque feuille indique séparément le risque de <strong>contraction de volume</strong> et le risque de <strong>flambée de prix €/t</strong>.</span>
+        <span id="cartWfLine" style="font-weight:700;color:var(--text);"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <!-- 1. Explication concrète -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">🔍 Pourquoi cette note ?</span>
+        <span id="dominantCauseBadge" style="font-size:11px;color:var(--accent);font-weight:700;"></span>
+      </div>
+      <div class="card-body">
+        <div style="font-size:11.5px;color:var(--muted);">Contribution de chaque capteur à la note du mois :</div>
+        <div class="contrib-bar" id="contribBar"></div>
+        <div class="contrib-legend" id="contribLegend"></div>
+        <div id="whyBullets"></div>
+      </div>
+    </div>
+
+    <!-- 2. Checklist acheteur -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">✅ Quoi vérifier vous-même ? (Checklist)</span>
+        <span id="checkProgress" style="font-size:11.5px;color:var(--ok);font-weight:700;">0/0</span>
+      </div>
+      <div class="card-body">
+        <div id="checklistContainer"></div>
+        <div style="margin-top:10px;padding:8px 10px;border-radius:8px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:11.2px;color:var(--warn);">
+          <strong>Approche Human-in-the-Loop :</strong> L'outil pointe où enquêter et quantifie le risque historique Volume/Prix ; la décision achats (stock, contrats, sourcing alternatif) reste 100 % métier.
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Dépêches Google News -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📰 Dépêches Google News classifiées (NLP)</span>
+      </div>
+      <div class="card-body" style="max-height:360px;overflow-y:auto;" id="newsFeed"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ONGLET 3 : SOURCING ALTERNATIF MONDIAL (162 SITES) ================= -->
+<section class="tab-pane" id="tab-sourcing">
+  <div class="grid-3" style="margin-bottom:16px;" id="dependencyCards"></div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🌍 Annuaire Mondial des 162 Sites de Production &amp; Alternatives Hors-Chine (<span id="sourcingMineralLbl"></span>)</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input type="text" id="sourcingSearch" placeholder="🔎 Filtrer pays, usine, produit..." style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 9px;font-size:12px;" />
+        <select id="sourcingOriginSel" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 9px;font-size:12px;">
+          <option value="nonchina">Hors-Chine uniquement (Alternatives)</option>
+          <option value="all">Tous les sites (Chine + Hors-Chine)</option>
+          <option value="china">Chine uniquement</option>
+        </select>
+      </div>
+    </div>
+    <div style="max-height:520px;overflow-y:auto;">
+      <table class="data-table" id="sourcingTable">
+        <thead>
+          <tr>
+            <th>Site de production</th>
+            <th>Pays / Province</th>
+            <th>Étape &amp; Produit</th>
+            <th>Statut opérationnel</th>
+            <th>Méthode de notation</th>
+            <th>Note (<span id="sourcingMonthCol"></span>)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ONGLET 4 : VALIDATION & MÉTHODE ================= -->
+<section class="tab-pane" id="tab-validation">
+  <div class="grid-2-eq" style="margin-bottom:16px;">
+    <div class="card">
+      <div class="card-header"><span class="card-title">🎯 Validation sur Vérité Terrain : 6 Crises Majeures (2019–2026)</span></div>
+      <div style="max-height:380px;overflow-y:auto;">
+        <table class="data-table" id="gtTable">
+          <thead>
+            <tr>
+              <th>Crise (cliquer pour inspecter)</th>
+              <th>Métal</th>
+              <th>1er Capteur (dispo réelle)</th>
+              <th>Creux UE (Eurostat)</th>
+              <th>Gain</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">📐 Audit Statistique de l'Arbre CART (Walk-Forward Hors-Échantillon)</span></div>
+      <div class="card-body" id="cartAuditBody"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-title">⚖️ Transparence Méthodologique &amp; Limites Scientifiques Assumées (ENPC 3A)</span></div>
+    <div class="card-body grid-3" style="font-size:12.2px;">
+      <div class="why-bullet lvl-low">
+        <strong>100 % Open Data &amp; Causalité stricte :</strong>
+        Ember (31 provinces), Planetary Computer (Landsat-8/9 &amp; Sentinel-2 avec masque neige NDSI), IMF PortWatch (AIS), Google News RSS + NLP (F1=0.90) et Eurostat Comext (quantités + prix unitaires €/t). Chaque observation est horodatée par son <code>available_at</code> réel.
+      </div>
+      <div class="why-bullet lvl-medium">
+        <strong>Pourquoi les sites Hors-Chine sont notés séparément :</strong>
+        Les 65 sites hors Chine ne reçoivent jamais de fausses données électriques chinoises. Leur note reflète leur statut opérationnel réel (actif / suspendu / projet), les risques géopolitiques (sanctions Russie, conflit Myanmar), le satellite local (Nui Phao, Vietnam) et l'exposition indirecte au feedstock chinois.
+      </div>
+      <div class="why-bullet lvl-high">
+        <strong>Limites connues à garder en tête :</strong>
+        (1) PortWatch mesure le tonnage portuaire global (toutes marchandises), pas un métal isolé ; (2) `HS6 280530` agrège plusieurs métaux de terres rares incluant le Dysprosium ; (3) l'arbre CART reste un outil d'aide à l'enquête et non un moteur de trading automatique.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="chartTooltip"></div>
+
+<script>
+(function () {
+  const DATA = window.SC_SENTINEL_DATA;
+  if (!DATA) {
+    document.body.innerHTML = "<div style='padding:40px;color:#ef4444;'>Erreur : sc_sentinel_data.js introuvable.</div>";
+    return;
+  }
+
+  const PORT_LOOKUP = {};
+  DATA.ports.forEach(p => { PORT_LOOKUP[p.name] = p; });
+
+  // Indexation rapide des feuilles CART par id
+  const LEAF_BY_ID = {};
+  if (DATA.cart_model && DATA.cart_model.leaves) {
+    DATA.cart_model.leaves.forEach(lf => { LEAF_BY_ID[lf.id] = lf; });
+  }
+
+  let state = {
+    activeTab: "control",
+    theme: "dark",
+    mineral: "Magnesium",
+    monthIdx: DATA.months.length - 1,
+    hoverIdx: null,
+    scopeFilter: "all",
+    showAllSites: false,
+    showLinks: true,
+    searchQuery: "",
+    riskFilter: "all",
+    provFilter: "all",
+    selectedSiteId: null,
+    activeShortcutId: "live_2026_10",
+    playing: false,
+    timer: null,
+    basemapMode: 0,
+    overlays: { energy: false, sat: false, port: false, press: false },
+    zoomMode: "all",
+    sourcingSearch: "",
+    sourcingOrigin: "nonchina",
+  };
+
+  try {
+    const savedTheme = localStorage.getItem("sc_sentinel_theme");
+    if (savedTheme === "light" || savedTheme === "dark") state.theme = savedTheme;
+  } catch (e) {}
+
+  function applyTheme(t) {
+    state.theme = t;
+    document.documentElement.setAttribute("data-theme", t);
+    document.getElementById("themeToggleBtn").textContent = t === "dark" ? "☀️ Mode Clair" : "🌙 Mode Sombre";
+    try { localStorage.setItem("sc_sentinel_theme", t); } catch (e) {}
+    drawDualCharts();
+    renderCartSvg();
+  }
+
+  function scoreColor(score) {
+    if (score >= 60) return "#ef4444";
+    if (score >= 35) return "#f59e0b";
+    return "#10b981";
+  }
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function getZoomBounds() {
+    const n = DATA.months.length;
+    if (state.zoomMode === "2021-2022") return [Math.max(0, DATA.months.indexOf("2021-01")), Math.min(n - 1, DATA.months.indexOf("2022-12"))];
+    if (state.zoomMode === "2024-2026") return [Math.max(0, DATA.months.indexOf("2024-01")), n - 1];
+    if (state.zoomMode === "last12") return [Math.max(0, n - 13), n - 1];
+    return [0, n - 1];
+  }
+
+  // --- Navigation 4 onglets ---
+  function switchTab(tabId) {
+    state.activeTab = tabId;
+    document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === `tab-${tabId}`));
+    if (tabId === "control" && map) {
+      setTimeout(() => { map.invalidateSize(); drawDualCharts(); }, 60);
+    }
+    if (tabId === "dossier") renderCartSvg();
+    if (tabId === "sourcing") renderSourcingTab();
+  }
+  document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  document.getElementById("jumpDossierBtn").addEventListener("click", () => switchTab("dossier"));
+  document.getElementById("themeToggleBtn").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+
+  // --- Initialisation Carte Leaflet ---
+  let map = null;
+  let basemapLayers = [];
+  let siteMarkers = [];
+  let linkLines = [];
+
+  if (typeof L !== "undefined") {
+    map = L.map("map", { preferCanvas: true, zoomControl: true }).setView([30.0, 108.0], 4);
+    const esriDark = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Esri Dark Gray", maxZoom: 16 });
+    const esriDarkLbl = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 });
+    const esriLight = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Esri Light Gray", maxZoom: 16 });
+    const esriLightLbl = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 });
+    const esriSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "Esri World Imagery", maxZoom: 18 });
+    const osmStd = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap", maxZoom: 18 });
+
+    basemapLayers = [L.layerGroup([esriDark, esriDarkLbl]), L.layerGroup([esriLight, esriLightLbl]), esriSat, osmStd];
+    basemapLayers[0].addTo(map);
+
+    if (DATA.verified_footprints && DATA.verified_footprints.features) {
+      L.geoJSON(DATA.verified_footprints, {
+        style: { color: "#a855f7", weight: 2, fillColor: "#a855f7", fillOpacity: 0.22 },
+        onEachFeature: (feat, layer) => {
+          const p = feat.properties || {};
+          layer.bindPopup(`<strong>🛰️ Polygone Satellite Vérifié OSM</strong><br/>${p.zone_label || p.site_id || ""}`);
+        }
+      }).addTo(map);
+    }
+
+    DATA.ports.forEach(p => {
+      L.circleMarker([p.lat, p.lon], {
+        radius: 5.5, color: "#38bdf8", weight: 2, fillColor: "#0284c7", fillOpacity: 0.9
+      }).bindPopup(`<strong>⚓ Port AIS : ${p.name}</strong><br/><span style="font-size:12px;">${p.role}</span>`).addTo(map);
+    });
+  }
+
+  // --- Raccourcis Crises ---
+  const scBar = document.getElementById("shortcutsBar");
+  DATA.shortcuts.forEach(sc => {
+    const btn = document.createElement("button");
+    btn.className = "crisis-chip" + (sc.id === state.activeShortcutId ? " active" : "");
+    btn.dataset.scId = sc.id;
+    btn.textContent = sc.badge;
+    btn.addEventListener("click", () => applyShortcut(sc));
+    scBar.appendChild(btn);
+  });
+
+  function applyShortcut(sc) {
+    stopPlay();
+    state.activeShortcutId = sc.id;
+    if (sc.mineral !== "ALL") {
+      state.mineral = sc.mineral;
+      state.showAllSites = false;
+      document.getElementById("showAllSitesToggle").checked = false;
+    } else {
+      state.showAllSites = true;
+      document.getElementById("showAllSitesToggle").checked = true;
+    }
+    state.zoomMode = "all";
+    document.querySelectorAll("[data-zoom]").forEach(b => b.classList.toggle("active", b.dataset.zoom === "all"));
+    const idx = DATA.months.indexOf(sc.month);
+    if (idx >= 0) state.monthIdx = idx;
+    state.selectedSiteId = null;
+    state.provFilter = "all";
+    refreshRegionDropdown();
+    if (map && state.activeTab === "control") {
+      if (sc.id === "mg_2021_09") map.flyTo([38.2, 111.2], 6, { duration: 0.7 });
+      else if (sc.id === "w_2022_08" || sc.id === "dy_2025_04") map.flyTo([26.0, 114.5], 6, { duration: 0.7 });
+      else if (sc.id === "w_2025_02" || sc.id === "w_2026_01") map.flyTo([25.5, 115.8], 6, { duration: 0.7 });
+      else map.flyTo([28.0, 70.0], 2, { duration: 0.7 });
+    }
+    renderAll();
+  }
+
+  function refreshRegionDropdown() {
+    const sel = document.getElementById("provFilterSel");
+    const regs = [...new Set(DATA.facilities.filter(f => state.showAllSites || f.mineral === state.mineral).map(f => f.is_china ? `Chine — ${f.province}` : f.country))].sort();
+    sel.innerHTML = `<option value="all">Toutes régions (${regs.length})</option>` + regs.map(r => `<option value="${r}">${r}</option>`).join("");
+    sel.value = regs.includes(state.provFilter) ? state.provFilter : "all";
+    state.provFilter = sel.value;
+  }
+
+  // --- Écouteurs ---
+  document.querySelectorAll(".metal-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.mineral = btn.dataset.mineral;
+      state.selectedSiteId = null;
+      state.activeShortcutId = null;
+      state.provFilter = "all";
+      refreshRegionDropdown();
+      renderAll();
+    });
+  });
+
+  document.getElementById("scopeFilterSel").addEventListener("change", e => { state.scopeFilter = e.target.value; renderMapMarkers(); });
+  document.getElementById("showAllSitesToggle").addEventListener("change", e => { state.showAllSites = e.target.checked; refreshRegionDropdown(); renderAll(); });
+  document.getElementById("showLinksToggle").addEventListener("change", e => { state.showLinks = e.target.checked; renderMapMarkers(); });
+  document.getElementById("siteSearchInput").addEventListener("input", e => { state.searchQuery = e.target.value.trim().toLowerCase(); renderMapMarkers(); });
+  document.getElementById("riskFilterSel").addEventListener("change", e => { state.riskFilter = e.target.value; renderMapMarkers(); });
+  document.getElementById("provFilterSel").addEventListener("change", e => { state.provFilter = e.target.value; renderMapMarkers(); });
+
+  document.getElementById("sourcingSearch").addEventListener("input", e => { state.sourcingSearch = e.target.value.trim().toLowerCase(); renderSourcingTab(); });
+  document.getElementById("sourcingOriginSel").addEventListener("change", e => { state.sourcingOrigin = e.target.value; renderSourcingTab(); });
+
+  document.querySelectorAll(".ov-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.ov;
+      state.overlays[k] = !state.overlays[k];
+      btn.classList.toggle("on", state.overlays[k]);
+      drawDualCharts();
+    });
+  });
+  document.querySelectorAll("[data-zoom]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.zoomMode = btn.dataset.zoom;
+      document.querySelectorAll("[data-zoom]").forEach(b => b.classList.toggle("active", b === btn));
+      const [z0, z1] = getZoomBounds();
+      if (state.monthIdx < z0 || state.monthIdx > z1) state.monthIdx = z1;
+      renderAll();
+    });
+  });
+
+  const slider = document.getElementById("timeSlider");
+  slider.max = DATA.months.length - 1;
+  slider.value = state.monthIdx;
+  slider.addEventListener("input", e => { stopPlay(); state.monthIdx = parseInt(e.target.value, 10); state.activeShortcutId = null; renderAll(); });
+  document.getElementById("prevBtn").addEventListener("click", () => { stopPlay(); state.monthIdx = Math.max(0, state.monthIdx - 1); state.activeShortcutId = null; renderAll(); });
+  document.getElementById("nextBtn").addEventListener("click", () => { stopPlay(); state.monthIdx = Math.min(DATA.months.length - 1, state.monthIdx + 1); state.activeShortcutId = null; renderAll(); });
+
+  function stopPlay() {
+    if (state.playing) { clearInterval(state.timer); state.playing = false; document.getElementById("playBtn").textContent = "▶ Lecture"; }
+  }
+  document.getElementById("playBtn").addEventListener("click", () => {
+    if (state.playing) stopPlay();
+    else {
+      if (state.monthIdx >= DATA.months.length - 1) state.monthIdx = 0;
+      state.playing = true; state.activeShortcutId = null;
+      document.getElementById("playBtn").textContent = "⏸ Pause";
+      state.timer = setInterval(() => {
+        if (state.monthIdx < DATA.months.length - 1) { state.monthIdx += 1; renderAll(); }
+        else stopPlay();
+      }, 360);
+    }
+  });
+
+  document.getElementById("focusWorldBtn").addEventListener("click", () => { if (map) map.flyTo([25.0, 45.0], 2, { duration: 0.6 }); });
+  document.getElementById("focusChinaBtn").addEventListener("click", () => { if (map) map.flyTo([31.5, 111.5], 4, { duration: 0.6 }); });
+  document.getElementById("focusEuBtn").addEventListener("click", () => { if (map) map.flyTo([49.5, 10.0], 5, { duration: 0.6 }); });
+  document.getElementById("satLayerBtn").addEventListener("click", () => {
+    if (!map || !basemapLayers.length) return;
+    map.removeLayer(basemapLayers[state.basemapMode]);
+    state.basemapMode = (state.basemapMode + 1) % basemapLayers.length;
+    basemapLayers[state.basemapMode].addTo(map);
+    const names = ["Fond : Sombre", "Fond : Clair", "Fond : Satellite", "Fond : OSM"];
+    document.getElementById("satLayerBtn").textContent = names[state.basemapMode];
+  });
+
+  // --- Filtrage & Carte ---
+  function getFilteredFacilities() {
+    return DATA.facilities.filter(f => {
+      if (!state.showAllSites && f.mineral !== state.mineral) return false;
+      if (state.scopeFilter === "china" && !f.is_china) return false;
+      if (state.scopeFilter === "nonchina" && f.is_china) return false;
+      const sc = f.scores[state.monthIdx] || 0;
+      if (state.riskFilter === "high" && sc < 60) return false;
+      if (state.riskFilter === "warn" && sc < 35) return false;
+      const regTag = f.is_china ? `Chine — ${f.province}` : f.country;
+      if (state.provFilter !== "all" && regTag !== state.provFilter) return false;
+      if (state.searchQuery && !(f.name + " " + f.country + " " + f.province + " " + f.product).toLowerCase().includes(state.searchQuery)) return false;
+      return true;
+    });
+  }
+
+  function renderMapMarkers() {
+    const visible = getFilteredFacilities();
+    const totalPool = DATA.facilities.filter(f => state.showAllSites || f.mineral === state.mineral).length;
+    document.getElementById("siteCountBadge").textContent = `(${visible.length} / ${totalPool} sites)`;
+
+    if (!map) return;
+    siteMarkers.forEach(m => map.removeLayer(m));
+    linkLines.forEach(l => map.removeLayer(l));
+    siteMarkers = []; linkLines = [];
+
+    visible.forEach(f => {
+      const sc = f.scores[state.monthIdx] || 0;
+      const col = scoreColor(sc);
+      const isSelected = f.id === state.selectedSiteId;
+
+      if (state.showLinks && f.is_china && f.linked_ports && f.linked_ports.length > 0 && (sc >= 45 || isSelected)) {
+        const pPort = PORT_LOOKUP[f.linked_ports[0]];
+        if (pPort) {
+          const line = L.polyline([[f.lat, f.lon], [pPort.lat, pPort.lon]], {
+            color: isSelected ? "#38bdf8" : col, weight: isSelected ? 2.4 : 1.0, opacity: isSelected ? 0.85 : 0.3,
+            dashArray: "5, 6", interactive: false
+          }).addTo(map);
+          linkLines.push(line);
+        }
+      }
+
+      let marker;
+      if (f.is_china) {
+        marker = L.circleMarker([f.lat, f.lon], {
+          radius: isSelected ? 10.5 : (sc >= 60 ? 8 : (sc >= 35 ? 6.5 : 5.5)),
+          color: isSelected ? "#ffffff" : col, weight: isSelected ? 3 : 1.5,
+          fillColor: col, fillOpacity: 0.88
+        });
+      } else {
+        // Losange distinct pour les sites Hors-Chine (alternatives mondiales)
+        const sz = isSelected ? 14 : 10;
+        const icon = L.divIcon({
+          className: "",
+          iconSize: [sz, sz],
+          iconAnchor: [sz / 2, sz / 2],
+          html: `<div style="width:${sz}px;height:${sz}px;background:${col};border:2px solid ${isSelected ? "#38bdf8" : "#ffffff"};transform:rotate(45deg);box-shadow:0 1px 4px rgba(0,0,0,0.6);"></div>`
+        });
+        marker = L.marker([f.lat, f.lon], { icon });
+      }
+
+      const originBadge = f.is_china ? `🇨🇳 Chine · ${f.province} (${f.grid})` : `🌍 Hors-Chine · ${f.country}`;
+      const srcLink = f.source_url ? `<a href="${f.source_url}" target="_blank" style="color:var(--accent);font-size:11px;">Source inventaire ↗</a>` : "";
+      marker.bindPopup(
+        `<div style="min-width:235px;">` +
+        `<div style="font-size:11px;color:var(--accent);font-weight:700;">${f.mineral.toUpperCase()} · ${originBadge}</div>` +
+        `<strong style="font-size:13.5px;">${f.name}</strong><br/>` +
+        `<span style="font-size:11.5px;color:var(--muted);">${f.stage} — ${f.product}</span>` +
+        `<hr style="border:0;border-top:1px solid var(--border);margin:6px 0;"/>` +
+        `<div style="display:flex;justify-content:space-between;font-size:13px;"><span>Note (${DATA.months[state.monthIdx]}) :</span><strong style="color:${col};">${sc} / 100</strong></div>` +
+        `<div style="font-size:11px;color:var(--muted);margin-top:3px;"><b>Notation :</b> ${f.scoring_mode}</div>` +
+        `<div style="font-size:11px;color:var(--muted);margin-top:2px;"><b>Statut :</b> ${f.status_note || "Recensé"}</div>` +
+        `<div style="margin-top:5px;">${srcLink}</div>` +
+        `</div>`
+      );
+      marker.on("click", () => {
+        state.selectedSiteId = f.id;
+        renderQuickSiteInspector(f);
+        renderMapMarkers();
+      });
+      marker.addTo(map);
+      siteMarkers.push(marker);
+    });
+  }
+
+  function renderQuickSiteInspector(f) {
+    const box = document.getElementById("quickSiteBox");
+    if (!f) {
+      box.innerHTML = `<div style="font-size:11.5px;color:var(--muted);">💡 Cliquez sur un site (Chine ou Hors-Chine) sur la carte pour afficher sa courbe historique 2019–2026 et sa méthode de notation.</div>`;
+      return;
+    }
+    const ym = DATA.months[state.monthIdx];
+    const sc = f.scores[state.monthIdx] || 0;
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;">
+        <div>
+          <strong style="font-size:12.5px;">${f.name}</strong>
+          <span style="font-size:11px;color:var(--muted);margin-left:6px;">${f.is_china ? `Chine (${f.province})` : f.country} · ${f.stage}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <strong style="font-family:monospace;color:${scoreColor(sc)};">${sc}/100 (${ym})</strong>
+          <button class="btn" id="closeQuickSiteBtn" style="padding:2px 7px;font-size:11px;">✕</button>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">${f.scoring_mode}</div>
+      <canvas id="siteSparkCanvas" class="ts-canvas" style="height:68px;"></canvas>
+    `;
+    document.getElementById("closeQuickSiteBtn").addEventListener("click", () => { state.selectedSiteId = null; renderQuickSiteInspector(null); renderMapMarkers(); });
+
+    const canvas = document.getElementById("siteSparkCanvas");
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth || 360, h = 68;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = f.scores.length, padL = 24, padR = 8, padT = 6, padB = 12;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    ctx.strokeStyle = "rgba(239,68,68,0.45)"; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(padL, padT + ph * 0.4); ctx.lineTo(w - padR, padT + ph * 0.4); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    f.scores.forEach((v, i) => {
+      const x = padL + (i / (n - 1)) * pw, y = padT + ph * (1 - v / 100);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = cssVar("--accent"); ctx.lineWidth = 2; ctx.stroke();
+    const cx = padL + (state.monthIdx / (n - 1)) * pw;
+    ctx.strokeStyle = cssVar("--text"); ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, h - padB); ctx.stroke();
+    canvas.onclick = ev => {
+      const rect = canvas.getBoundingClientRect();
+      const idx = Math.round(((ev.clientX - rect.left - padL) / pw) * (n - 1));
+      if (idx >= 0 && idx < n) { state.monthIdx = idx; renderAll(); }
+    };
+  }
+
+  // --- Double Graphique Synchronisé (Risque Amont + Livraisons UE & Prix €/t) ---
+  function drawDualCharts() {
+    const mSeries = DATA.series[state.mineral];
+    const [z0, z1] = getZoomBounds();
+    const span = Math.max(1, z1 - z0);
+    const padL = 46, padR = 54, padT = 12, padB = 22;
+
+    const toX = (idx, pw) => padL + ((idx - z0) / span) * pw;
+    const fromX = (mx, pw) => Math.max(z0, Math.min(z1, Math.round(z0 + ((mx - padL) / pw) * span)));
+    const bgCol = cssVar("--chart-bg"), gridCol = cssVar("--grid-line"), mutedCol = cssVar("--muted");
+
+    // 1. Risque Amont
+    const c1 = document.getElementById("riskCanvas");
+    const dpr = window.devicePixelRatio || 1;
+    const w1 = c1.clientWidth || 520, h1 = 175;
+    const bw1 = Math.round(w1 * dpr), bh1 = Math.round(h1 * dpr);
+    if (c1.width !== bw1 || c1.height !== bh1) { c1.width = bw1; c1.height = bh1; }
+    const ctx1 = c1.getContext("2d");
+    ctx1.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx1.clearRect(0, 0, w1, h1);
+    const pw = w1 - padL - padR, ph1 = h1 - padT - padB;
+
+    ctx1.fillStyle = bgCol; ctx1.fillRect(padL, padT, pw, ph1);
+    [0, 30, 60, 90].forEach(val => {
+      const y = padT + ph1 * (1 - val / 100);
+      ctx1.strokeStyle = val === 60 ? "rgba(239,68,68,0.6)" : gridCol;
+      ctx1.setLineDash(val === 60 ? [4, 4] : []);
+      ctx1.beginPath(); ctx1.moveTo(padL, y); ctx1.lineTo(w1 - padR, y); ctx1.stroke();
+      ctx1.setLineDash([]);
+      ctx1.fillStyle = mutedCol; ctx1.font = "10px monospace";
+      ctx1.fillText(String(val), 14, y + 3);
+    });
+
+    ctx1.beginPath();
+    for (let i = z0; i <= z1; i++) {
+      const x = toX(i, pw), y = padT + ph1 * (1 - (mSeries.risk_score[i] || 0) / 100);
+      if (i === z0) ctx1.moveTo(x, y); else ctx1.lineTo(x, y);
+    }
+    ctx1.lineTo(toX(z1, pw), padT + ph1); ctx1.lineTo(toX(z0, pw), padT + ph1); ctx1.closePath();
+    ctx1.fillStyle = "rgba(249, 115, 22, 0.14)"; ctx1.fill();
+
+    ctx1.beginPath();
+    for (let i = z0; i <= z1; i++) {
+      const x = toX(i, pw), y = padT + ph1 * (1 - (mSeries.risk_score[i] || 0) / 100);
+      if (i === z0) ctx1.moveTo(x, y); else ctx1.lineTo(x, y);
+    }
+    ctx1.strokeStyle = "#f97316"; ctx1.lineWidth = 2.3; ctx1.stroke();
+
+    [
+      { key: "energy", arr: mSeries.energy_stress, col: "#38bdf8" },
+      { key: "sat", arr: mSeries.sat_stress, col: "#a855f7" },
+      { key: "port", arr: mSeries.port_stress, col: "#10b981" },
+      { key: "press", arr: mSeries.press_stress, col: "#ec4899" },
+    ].forEach(ov => {
+      if (!state.overlays[ov.key]) return;
+      ctx1.strokeStyle = ov.col; ctx1.lineWidth = 1.6; ctx1.beginPath();
+      let st = false;
+      for (let i = z0; i <= z1; i++) {
+        const s = ov.arr[i];
+        if (s === null || s === undefined || isNaN(s)) { st = false; continue; }
+        const y = padT + ph1 * (1 - (1 - Math.exp(-0.55 * Math.max(0, s))));
+        const x = toX(i, pw);
+        if (!st) { ctx1.moveTo(x, y); st = true; } else ctx1.lineTo(x, y);
+      }
+      ctx1.stroke();
+    });
+
+    for (let i = z0; i <= z1; i++) {
+      const al = mSeries.alert_level[i];
+      if (al === "ELEVE_CORROBORE" || (al === "PRE_ALERTE_MONOSOURCE" && (mSeries.risk_score[i] || 0) >= 60)) {
+        const x = toX(i, pw), y = padT + ph1 * (1 - (mSeries.risk_score[i] || 0) / 100);
+        ctx1.fillStyle = al === "ELEVE_CORROBORE" ? "#ef4444" : "#f59e0b";
+        ctx1.beginPath(); ctx1.arc(x, y, 3.8, 0, Math.PI * 2); ctx1.fill();
+      }
+    }
+
+    if (state.monthIdx >= z0 && state.monthIdx <= z1) {
+      const cx = toX(state.monthIdx, pw);
+      ctx1.strokeStyle = "#38bdf8"; ctx1.lineWidth = 2;
+      ctx1.beginPath(); ctx1.moveTo(cx, padT); ctx1.lineTo(cx, padT + ph1); ctx1.stroke();
+    }
+    if (state.hoverIdx !== null && state.hoverIdx >= z0 && state.hoverIdx <= z1) {
+      const hx = toX(state.hoverIdx, pw);
+      ctx1.strokeStyle = mutedCol; ctx1.lineWidth = 1.2; ctx1.setLineDash([3, 3]);
+      ctx1.beginPath(); ctx1.moveTo(hx, padT); ctx1.lineTo(hx, padT + ph1); ctx1.stroke();
+      ctx1.setLineDash([]);
+    }
+
+    ctx1.fillStyle = mutedCol; ctx1.font = "10px sans-serif";
+    const stepLbl = span <= 24 ? 3 : 12;
+    for (let i = z0; i <= z1; i++) {
+      const ym = DATA.months[i];
+      if ((stepLbl === 12 && ym.endsWith("-01")) || (stepLbl === 3 && (i - z0) % 3 === 0)) {
+        ctx1.fillText(stepLbl === 12 ? ym.slice(0, 4) : ym.slice(2), toX(i, pw) - 12, h1 - 5);
+      }
+    }
+
+    // 2. Livraisons UE (barres axe gauche) + Prix unitaire €/t (courbe dorée axe droit)
+    const c2 = document.getElementById("deliveryCanvas");
+    const w2 = c2.clientWidth || 520, h2 = 175;
+    const bw2 = Math.round(w2 * dpr), bh2 = Math.round(h2 * dpr);
+    if (c2.width !== bw2 || c2.height !== bh2) { c2.width = bw2; c2.height = bh2; }
+    const ctx2 = c2.getContext("2d");
+    ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx2.clearRect(0, 0, w2, h2);
+    const ph2 = h2 - padT - padB;
+
+    ctx2.fillStyle = bgCol; ctx2.fillRect(padL, padT, pw, ph2);
+
+    const sliceDeliv = mSeries.eu_delivered_tonnes.slice(z0, z1 + 1).filter(v => v !== null && !isNaN(v));
+    const sliceExp = mSeries.eu_expected_tonnes.slice(z0, z1 + 1).filter(v => v !== null && !isNaN(v));
+    const slicePrices = (mSeries.eu_unit_price_eur_t || []).slice(z0, z1 + 1).filter(v => v !== null && !isNaN(v) && v > 0);
+    const maxT = Math.max(10, ...sliceDeliv, ...sliceExp) * 1.12;
+    const maxP = Math.max(1000, ...slicePrices) * 1.12;
+
+    [0, 0.5, 1.0].forEach(frac => {
+      const y = padT + ph2 * (1 - frac);
+      ctx2.strokeStyle = gridCol;
+      ctx2.beginPath(); ctx2.moveTo(padL, y); ctx2.lineTo(w2 - padR, y); ctx2.stroke();
+      // Axe gauche (Tonnes)
+      const valT = maxT * frac;
+      ctx2.fillStyle = mutedCol; ctx2.font = "10px monospace";
+      ctx2.fillText(valT >= 1000 ? (valT / 1000).toFixed(1) + "k" : valT.toFixed(0), 4, y + 3);
+      // Axe droit (Prix €/t)
+      const valP = maxP * frac;
+      ctx2.fillStyle = "#f59e0b";
+      ctx2.fillText(valP >= 1000 ? Math.round(valP / 1000) + "k€" : Math.round(valP) + "€", w2 - padR + 5, y + 3);
+    });
+
+    const barW = Math.max(2.5, (pw / (span + 1)) * 0.7);
+    for (let i = z0; i <= z1; i++) {
+      const v = mSeries.eu_delivered_tonnes[i];
+      if (v === null || isNaN(v)) continue;
+      const x = toX(i, pw) - barW / 2;
+      const bh = (v / maxT) * ph2;
+      const y = padT + ph2 - bh;
+      const z = mSeries.eu_delivered_z[i];
+      const isDrop = (z !== null && z <= -1.5) || (v <= maxT * 0.05);
+      ctx2.fillStyle = i === state.monthIdx ? "#38bdf8" : (i === state.hoverIdx ? "#fde047" : (isDrop ? "rgba(239,68,68,0.68)" : "rgba(56,189,248,0.45)"));
+      ctx2.fillRect(x, y, barW, Math.max(2, bh));
+    }
+
+    // Normale saisonnière pointillée (tonnes)
+    ctx2.strokeStyle = mutedCol; ctx2.lineWidth = 1.2; ctx2.setLineDash([4, 3]);
+    ctx2.beginPath();
+    let stE = false;
+    for (let i = z0; i <= z1; i++) {
+      const v = mSeries.eu_expected_tonnes[i];
+      if (v === null || isNaN(v)) continue;
+      const x = toX(i, pw), y = padT + ph2 * (1 - v / maxT);
+      if (!stE) { ctx2.moveTo(x, y); stE = true; } else ctx2.lineTo(x, y);
+    }
+    ctx2.stroke(); ctx2.setLineDash([]);
+
+    // Courbe dorée Prix Unitaire Réel €/t (axe droit)
+    ctx2.strokeStyle = "#f59e0b"; ctx2.lineWidth = 2.3;
+    ctx2.beginPath();
+    let stP = false;
+    for (let i = z0; i <= z1; i++) {
+      const p = mSeries.eu_unit_price_eur_t ? mSeries.eu_unit_price_eur_t[i] : null;
+      if (p === null || p === undefined || isNaN(p) || p <= 0) { stP = false; continue; }
+      const x = toX(i, pw), y = padT + ph2 * (1 - p / maxP);
+      if (!stP) { ctx2.moveTo(x, y); stP = true; } else ctx2.lineTo(x, y);
+    }
+    ctx2.stroke();
+
+    if (state.monthIdx >= z0 && state.monthIdx <= z1) {
+      const cx = toX(state.monthIdx, pw);
+      ctx2.strokeStyle = "#38bdf8"; ctx2.lineWidth = 2;
+      ctx2.beginPath(); ctx2.moveTo(cx, padT); ctx2.lineTo(cx, padT + ph2); ctx2.stroke();
+    }
+    if (state.hoverIdx !== null && state.hoverIdx >= z0 && state.hoverIdx <= z1) {
+      const hx = toX(state.hoverIdx, pw);
+      ctx2.strokeStyle = mutedCol; ctx2.lineWidth = 1.2; ctx2.setLineDash([3, 3]);
+      ctx2.beginPath(); ctx2.moveTo(hx, padT); ctx2.lineTo(hx, padT + ph2); ctx2.stroke();
+      ctx2.setLineDash([]);
+    }
+
+    ctx2.fillStyle = mutedCol; ctx2.font = "10px sans-serif";
+    for (let i = z0; i <= z1; i++) {
+      const ym = DATA.months[i];
+      if ((stepLbl === 12 && ym.endsWith("-01")) || (stepLbl === 3 && (i - z0) % 3 === 0)) {
+        ctx2.fillText(stepLbl === 12 ? ym.slice(0, 4) : ym.slice(2), toX(i, pw) - 12, h2 - 5);
+      }
+    }
+
+    // Hover synchronisé + clic
+    const tip = document.getElementById("chartTooltip");
+    [c1, c2].forEach(canv => {
+      canv.onmousemove = ev => {
+        const rect = canv.getBoundingClientRect();
+        const mx = ev.clientX - rect.left;
+        if (mx < padL || mx > rect.width - padR) {
+          tip.style.display = "none";
+          if (state.hoverIdx !== null) { state.hoverIdx = null; drawDualCharts(); }
+          return;
+        }
+        const idx = fromX(mx, rect.width - padL - padR);
+        if (state.hoverIdx !== idx) { state.hoverIdx = idx; drawDualCharts(); }
+        const ym = DATA.months[idx];
+        const rk = mSeries.risk_score[idx] ?? 0;
+        const del = mSeries.eu_delivered_tonnes[idx];
+        const ex = mSeries.eu_expected_tonnes[idx];
+        const pr = mSeries.eu_unit_price_eur_t ? mSeries.eu_unit_price_eur_t[idx] : null;
+        let gapHtml = "";
+        if (del !== null && ex && ex > 0) {
+          const pct = ((del - ex) / ex) * 100;
+          gapHtml = ` <b style="color:${pct >= 0 ? "#10b981" : "#ef4444"};">(${pct >= 0 ? "+" : ""}${pct.toFixed(0)} % vs médiane)</b>`;
+        }
+        const fmtS = v => (v === null || v === undefined) ? "N/D" : `${v.toFixed(2)}σ`;
+        tip.innerHTML = `
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+            <strong style="color:var(--accent);">${state.mineral} · ${ym}</strong>
+            <strong style="color:${scoreColor(rk)};">${rk.toFixed(1)} / 100</strong>
+          </div>
+          <div style="font-size:11px;line-height:1.58;">
+            ⚡ Énergie : <b>${fmtS(mSeries.energy_stress[idx])}</b> · 🛰️ Sat : <b>${fmtS(mSeries.sat_stress[idx])}</b><br/>
+            ⚓ Ports : <b>${fmtS(mSeries.port_stress[idx])}</b> · 📰 Presse : <b>${fmtS(mSeries.press_stress[idx])}</b><br/>
+            📦 Livré UE : <b>${del !== null ? del.toFixed(1) + " t" : "N/D"}</b>${gapHtml}<br/>
+            💶 Prix réel UE : <b style="color:var(--gold);">${pr ? Math.round(pr).toLocaleString("fr-FR") + " €/t" : "N/D"}</b>
+          </div>
+          <div style="font-size:10px;color:var(--muted);margin-top:4px;">Cliquer pour fixer cette date</div>
+        `;
+        tip.style.display = "block";
+        tip.style.left = Math.min(window.innerWidth - 265, ev.clientX + 14) + "px";
+        tip.style.top = Math.max(12, ev.clientY - 125) + "px";
+      };
+      canv.onmouseleave = () => { tip.style.display = "none"; if (state.hoverIdx !== null) { state.hoverIdx = null; drawDualCharts(); } };
+      canv.onclick = ev => {
+        stopPlay();
+        const rect = canv.getBoundingClientRect();
+        state.monthIdx = fromX(ev.clientX - rect.left, rect.width - padL - padR);
+        state.activeShortcutId = null;
+        renderAll();
+      };
+    });
+  }
+
+  // --- Rendu SVG Interactif de l'Arbre de Décision CART ---
+  function renderCartSvg() {
+    const cm = DATA.cart_model;
+    const svg = document.getElementById("cartSvg");
+    if (!cm || !cm.tree) { svg.innerHTML = ""; return; }
+
+    const mSeries = DATA.series[state.mineral];
+    const ym = DATA.months[state.monthIdx];
+    const trace = (mSeries.cart_trace && mSeries.cart_trace[state.monthIdx]) || { leaf_id: 0, path: [0] };
+    const activeSet = new Set(trace.path || [0]);
+    const activeLeaf = LEAF_BY_ID[trace.leaf_id] || (cm.leaves && cm.leaves[0]) || null;
+    if (!activeLeaf) return;
+
+    document.getElementById("cartTargetDesc").textContent = cm.target_definition;
+    document.getElementById("cartPathMonth").textContent = `${state.mineral} · ${ym}`;
+    const wf = cm.walkforward || {};
+    document.getElementById("cartWfLine").textContent =
+      `Walk-Forward hors-échantillon (${wf.n_oof_months || 0} mois) : Précision alerte = ${wf.precision_high_risk_pct || 0}% · Lift feuille max = ${cm.top_leaf_lift}×`;
+
+    const badge = document.getElementById("cartActiveBadge");
+    badge.textContent = `Feuille active : ${activeLeaf.p_any_pct}% (${activeLeaf.dominant_impact})`;
+    badge.style.color = scoreColor(activeLeaf.p_any_pct);
+
+    document.getElementById("activeRuleSummary").innerHTML = `
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;">
+        <div>
+          <strong style="color:var(--accent);">📍 Règle active en ${ym} (${state.mineral}) :</strong> ${activeLeaf.rule_text}
+          <div style="font-size:12px;margin-top:5px;line-height:1.55;">
+            Sur les <b>${activeLeaf.n_samples}</b> mois historiques dans cette situation :
+            <strong style="color:${scoreColor(activeLeaf.p_any_pct)};">${activeLeaf.p_any_pct} % (${activeLeaf.k_any}/${activeLeaf.n_samples})</strong> ont été suivis d'un choc sur les 3 mois suivants :<br/>
+            • <strong>Baisse des quantités livrées UE (&ge; 20 %) :</strong> observée dans <b>${activeLeaf.p_vol_pct} %</b> des cas (variation typique des livraisons : <b>${activeLeaf.median_vol_chg_pct > 0 ? "+" : ""}${activeLeaf.median_vol_chg_pct} %</b>).<br/>
+            • <strong>Hausse du prix d'importation (€/t, &ge; 25 %) :</strong> observée dans <b style="color:var(--gold);">${activeLeaf.p_price_pct} %</b> des cas (variation typique du prix : <b style="color:var(--gold);">${activeLeaf.median_price_chg_pct > 0 ? "+" : ""}${activeLeaf.median_price_chg_pct} %</b>).
+          </div>
+        </div>
+        <div style="font-weight:800;font-size:13px;color:${scoreColor(activeLeaf.p_any_pct)};">${activeLeaf.dominant_impact}</div>
+      </div>
+    `;
+
+    // Calcul récursif des positions (x, y) des nœuds
+    let leafCounter = 0;
+    function countLeaves(nd) { return nd.is_leaf ? 1 : (countLeaves(nd.left) + countLeaves(nd.right)); }
+    const totalLeaves = countLeaves(cm.tree);
+    const W = 1120, levelY = [46, 145, 244, 338];
+    const coords = {};
+
+    function layout(nd, depth) {
+      if (nd.is_leaf) {
+        const x = ((leafCounter + 0.5) / totalLeaves) * (W - 40) + 20;
+        leafCounter += 1;
+        coords[nd.id] = { x, y: levelY[Math.min(depth, 3)], node: nd };
+        return x;
+      }
+      const lx = layout(nd.left, depth + 1);
+      const rx = layout(nd.right, depth + 1);
+      const x = 0.5 * (lx + rx);
+      coords[nd.id] = { x, y: levelY[Math.min(depth, 3)], node: nd };
+      return x;
+    }
+    layout(cm.tree, 0);
+
+    const surfCol = cssVar("--surface"), surf2Col = cssVar("--surface-2"), borderCol = cssVar("--border"), textCol = cssVar("--text"), mutedCol = cssVar("--muted"), accCol = cssVar("--accent");
+    let edgesSvg = "";
+    let nodesSvg = "";
+
+    function renderEdges(nd) {
+      if (nd.is_leaf) return;
+      const p = coords[nd.id];
+      [{ ch: nd.left, lbl: `< ${nd.threshold_display}` }, { ch: nd.right, lbl: `>= ${nd.threshold_display}` }].forEach(({ ch, lbl }) => {
+        const c = coords[ch.id];
+        const isOn = activeSet.has(nd.id) && activeSet.has(ch.id);
+        const midY = 0.5 * (p.y + c.y);
+        const stroke = isOn ? accCol : borderCol;
+        const sw = isOn ? 3.2 : 1.5;
+        edgesSvg += `<path d="M ${p.x} ${p.y + 24} C ${p.x} ${midY}, ${c.x} ${midY}, ${c.x} ${c.y - 34}" fill="none" stroke="${stroke}" stroke-width="${sw}" opacity="${isOn ? 1 : 0.65}" />`;
+        const lx = 0.5 * (p.x + c.x), ly = midY - 2;
+        edgesSvg += `<rect x="${lx - 42}" y="${ly - 10}" width="84" height="17" rx="5" fill="${surfCol}" stroke="${stroke}" stroke-width="1" />`;
+        edgesSvg += `<text x="${lx}" y="${ly + 2}" text-anchor="middle" font-size="10.5" font-weight="${isOn ? "700" : "500"}" fill="${isOn ? accCol : mutedCol}">${lbl}</text>`;
+        renderEdges(ch);
+      });
+    }
+    renderEdges(cm.tree);
+
+    Object.values(coords).forEach(({ x, y, node }) => {
+      const isOn = activeSet.has(node.id);
+      if (!node.is_leaf) {
+        const bw = 225, bh = 48;
+        nodesSvg += `<g>
+          <rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="10" fill="${isOn ? surf2Col : surfCol}" stroke="${isOn ? accCol : borderCol}" stroke-width="${isOn ? 2.5 : 1.3}" />
+          <text x="${x}" y="${y - 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${textCol}">${node.feature_label}</text>
+          <text x="${x}" y="${y + 13}" text-anchor="middle" font-size="10.5" fill="${mutedCol}">Seuil : ${node.threshold_display} · n = ${node.n_samples}</text>
+        </g>`;
+      } else {
+        const bw = Math.min(262, Math.floor((W - 44) / totalLeaves) - 8);
+        const bh = 94;
+        const pCol = scoreColor(node.p_any_pct);
+        const op = isOn ? "1" : "0.52";
+        const activeTag = isOn
+          ? `<rect x="${x - 48}" y="${y - 52}" width="96" height="17" rx="8" fill="${pCol}" /><text x="${x}" y="${y - 40}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">📍 MOIS ACTIF</text>`
+          : "";
+        nodesSvg += `<g opacity="${op}">
+          ${activeTag}
+          <rect x="${x - bw / 2}" y="${y - 34}" width="${bw}" height="${bh}" rx="11" fill="${isOn ? surf2Col : surfCol}" stroke="${isOn ? pCol : borderCol}" stroke-width="${isOn ? 3.2 : 1.4}" />
+          <text x="${x}" y="${y - 14}" text-anchor="middle" font-size="13" font-weight="800" fill="${pCol}">${node.p_any_pct}% de choc (${node.k_any}/${node.n_samples} mois)</text>
+          <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${textCol}">${node.dominant_impact}</text>
+          <text x="${x}" y="${y + 23}" text-anchor="middle" font-size="10" fill="${mutedCol}">📦 Baisse livr. : ${node.p_vol_pct}% (typ. ${node.median_vol_chg_pct > 0 ? "+" : ""}${node.median_vol_chg_pct}%)</text>
+          <text x="${x}" y="${y + 40}" text-anchor="middle" font-size="10" fill="#f59e0b">💶 Hausse prix : ${node.p_price_pct}% (typ. ${node.median_price_chg_pct > 0 ? "+" : ""}${node.median_price_chg_pct}%)</text>
+        </g>`;
+      }
+    });
+
+    svg.innerHTML = edgesSvg + nodesSvg;
+  }
+
+  // --- Onglet 2 : Dossier d'Enquête + Presse ---
+  function renderDossierTab() {
+    const mSeries = DATA.series[state.mineral];
+    const ym = DATA.months[state.monthIdx];
+    const dossier = mSeries.dossiers[state.monthIdx];
+
+    document.getElementById("dominantCauseBadge").textContent = dossier.dominant_cause;
+    const c = dossier.contributions;
+    const segs = [
+      { label: "Énergie", col: "#38bdf8", pct: c.energy_pct },
+      { label: "Satellite", col: "#a855f7", pct: c.sat_pct },
+      { label: "Ports", col: "#10b981", pct: c.port_pct },
+      { label: "Presse NLP", col: "#ec4899", pct: c.press_pct },
+      { label: "Corrob.", col: "#ef4444", pct: c.corrob_pct },
+    ];
+    const barEl = document.getElementById("contribBar");
+    const legEl = document.getElementById("contribLegend");
+    if (segs.every(s => s.pct === 0)) {
+      barEl.innerHTML = `<div class="contrib-seg" style="width:100%;background:var(--border);"></div>`;
+      legEl.innerHTML = `<span>Aucun stress actif ce mois-ci</span>`;
+    } else {
+      barEl.innerHTML = segs.filter(s => s.pct > 0).map(s => `<div class="contrib-seg" style="width:${s.pct}%;background:${s.col};"></div>`).join("");
+      legEl.innerHTML = segs.filter(s => s.pct > 0).map(s => `<span><i class="dot" style="background:${s.col};width:8px;height:8px;"></i>${s.label} <b>${s.pct}%</b></span>`).join("");
+    }
+    document.getElementById("whyBullets").innerHTML = dossier.why_bullets.map(b =>
+      `<div class="why-bullet lvl-${b.level}"><strong>${b.sensor} :</strong> ${b.text}</div>`
+    ).join("");
+
+    // Checklist persistée
+    const storeKey = `sc_sentinel_chk_${state.mineral}_${ym}`;
+    let savedChecks = {};
+    try { savedChecks = JSON.parse(localStorage.getItem(storeKey) || "{}"); } catch (e) {}
+    const chkBox = document.getElementById("checklistContainer");
+    const updateProg = () => {
+      const doneN = dossier.checklist.filter((_, idx) => !!savedChecks[idx]).length;
+      document.getElementById("checkProgress").textContent = `${doneN}/${dossier.checklist.length} vérifié`;
+    };
+    chkBox.innerHTML = dossier.checklist.map((txt, idx) => `
+      <label class="check-item ${savedChecks[idx] ? "done" : ""}">
+        <input type="checkbox" data-chk-idx="${idx}" ${savedChecks[idx] ? "checked" : ""} />
+        <span>${txt}</span>
+      </label>
+    `).join("");
+    chkBox.querySelectorAll("input[type='checkbox']").forEach(cb => {
+      cb.addEventListener("change", () => {
+        savedChecks[cb.dataset.chkIdx] = cb.checked;
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        try { localStorage.setItem(storeKey, JSON.stringify(savedChecks)); } catch (e) {}
+        updateProg();
+      });
+    });
+    updateProg();
+
+    // Flux Presse
+    const newsBox = document.getElementById("newsFeed");
+    let displayItems = (mSeries.headlines && mSeries.headlines[ym]) ? mSeries.headlines[ym] : [];
+    let fallbackYm = null;
+    if (displayItems.length === 0 && state.monthIdx > 0) {
+      const prevYm = DATA.months[state.monthIdx - 1];
+      if (mSeries.headlines && mSeries.headlines[prevYm] && mSeries.headlines[prevYm].length > 0) {
+        displayItems = mSeries.headlines[prevYm]; fallbackYm = prevYm;
+      }
+    }
+    if (!displayItems.length) {
+      newsBox.innerHTML = `<div style="color:var(--muted);font-size:12px;">Aucun article critique détecté sur Google News pour <b>${state.mineral}</b> en <b>${ym}</b>.</div>`;
+    } else {
+      const note = fallbackYm ? `<div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Articles du mois précédent (${fallbackYm}) :</div>` : "";
+      newsBox.innerHTML = note + displayItems.map(a => `
+        <div class="news-item">
+          <a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.title} ↗</a>
+          <div class="news-meta">
+            <span>📰 ${a.publisher} · ${a.date}</span>
+            <span style="color:${a.prob >= 0.6 ? "#ef4444" : "#f59e0b"};font-weight:700;">NLP ${Math.round(a.prob * 100)}% (${a.category})</span>
+          </div>
+        </div>
+      `).join("");
+    }
+    renderCartSvg();
+  }
+
+  // --- Onglet 3 : Sourcing Alternatif Mondial (162 sites) ---
+  function renderSourcingTab() {
+    const depBox = document.getElementById("dependencyCards");
+    depBox.innerHTML = ["Magnesium", "Tungsten", "Dysprosium"].map(m => {
+      const d = DATA.china_dependency[m] || {};
+      const sh = d.median_2025_2026_pct ?? d.median_2019_2026_pct ?? 0;
+      const isCur = m === state.mineral;
+      return `
+        <div class="card" style="border-color:${isCur ? "var(--accent)" : "var(--border)"};cursor:pointer;" data-dep-m="${m}">
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:14px;">${m}</strong>
+              <span style="font-size:11px;color:var(--muted);">${d.n_china_sites} Chine · <b style="color:var(--ok);">${d.n_non_china_sites} Hors-Chine</b></span>
+            </div>
+            <div style="font-size:24px;font-weight:800;font-family:monospace;color:${sh >= 85 ? "var(--danger)" : "var(--warn)"};margin-top:4px;">${sh.toFixed(1)} %</div>
+            <div class="dep-bar-bg"><div class="dep-bar-fill" style="width:${Math.min(100, sh)}%;"></div></div>
+            <div style="font-size:11px;color:var(--muted);">Part réelle de la Chine dans les importations UE-27 (Eurostat 2025–2026)</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    depBox.querySelectorAll("[data-dep-m]").forEach(el => {
+      el.addEventListener("click", () => { state.mineral = el.dataset.depM; renderAll(); });
+    });
+
+    const ym = DATA.months[state.monthIdx];
+    document.getElementById("sourcingMineralLbl").textContent = state.mineral;
+    document.getElementById("sourcingMonthCol").textContent = ym;
+
+    const rows = DATA.facilities.filter(f => {
+      if (f.mineral !== state.mineral) return false;
+      if (state.sourcingOrigin === "nonchina" && f.is_china) return false;
+      if (state.sourcingOrigin === "china" && !f.is_china) return false;
+      if (state.sourcingSearch && !(f.name + " " + f.country + " " + f.province + " " + f.product + " " + f.status_note).toLowerCase().includes(state.sourcingSearch)) return false;
+      return true;
+    }).sort((a, b) => (a.scores[state.monthIdx] || 0) - (b.scores[state.monthIdx] || 0));
+
+    const tbody = document.querySelector("#sourcingTable tbody");
+    tbody.innerHTML = rows.map(f => {
+      const sc = f.scores[state.monthIdx] || 0;
+      const col = scoreColor(sc);
+      return `
+        <tr>
+          <td><strong>${f.name}</strong>${f.source_url ? ` <a href="${f.source_url}" target="_blank" style="color:var(--accent);font-size:11px;">↗</a>` : ""}</td>
+          <td>${f.is_china ? `🇨🇳 ${f.province}` : `🌍 <b>${f.country}</b>`}</td>
+          <td>${f.stage}<br/><span style="font-size:11px;color:var(--muted);">${f.product}</span></td>
+          <td style="font-size:11.5px;color:var(--muted);">${f.status_note || "Recensé"}</td>
+          <td style="font-size:11px;color:var(--muted);">${f.scoring_mode}</td>
+          <td style="font-family:monospace;font-weight:800;font-size:14px;color:${col};">${sc} / 100</td>
+          <td><button class="btn" data-zoom-site="${f.id}" style="padding:3px 8px;font-size:11px;">📍 Carte</button></td>
+        </tr>
+      `;
+    }).join("");
+
+    tbody.querySelectorAll("[data-zoom-site]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const f = DATA.facilities.find(x => x.id === btn.dataset.zoomSite);
+        if (!f) return;
+        state.selectedSiteId = f.id;
+        state.scopeFilter = "all";
+        document.getElementById("scopeFilterSel").value = "all";
+        switchTab("control");
+        setTimeout(() => {
+          if (map) map.flyTo([f.lat, f.lon], 6, { duration: 0.7 });
+          renderQuickSiteInspector(f);
+          renderMapMarkers();
+        }, 90);
+      });
+    });
+  }
+
+  // --- Onglet 4 : Validation & Méthode ---
+  function renderValidationTabOnce() {
+    const gtBody = document.querySelector("#gtTable tbody");
+    gtBody.innerHTML = "";
+    DATA.crisis_validation.forEach(ev => {
+      const tr = document.createElement("tr");
+      const alertYm = ev.first_alert_available_at && ev.first_alert_available_at.length >= 7 ? ev.first_alert_available_at.slice(0, 7) : ev.eu_trough_month;
+      const dropTxt = ev.eu_drop_vs_seasonal_pct !== null && !isNaN(ev.eu_drop_vs_seasonal_pct)
+        ? `${ev.eu_trough_month} (${ev.eu_trough_tonnes.toFixed(0)} t, ${ev.eu_drop_vs_seasonal_pct > 0 ? "+" : ""}${ev.eu_drop_vs_seasonal_pct.toFixed(0)}%)`
+        : ev.eu_trough_month;
+      tr.innerHTML = `
+        <td><strong>${ev.title}</strong></td>
+        <td>${ev.mineral}</td>
+        <td><span style="color:var(--accent);font-weight:600;">${ev.fastest_sensor}</span><br/><span style="font-size:10.5px;color:var(--muted);">dispo ${ev.first_alert_available_at}</span></td>
+        <td>${dropTxt}</td>
+        <td style="color:var(--ok);font-weight:800;">+${ev.lead_days_vs_eurostat} j</td>
+      `;
+      tr.style.cursor = "pointer";
+      tr.addEventListener("click", () => {
+        state.mineral = ev.mineral;
+        const targetYm = ev.crisis_id === "CRISIS-MG-2021" ? "2021-09" : (ev.crisis_id === "CRISIS-W-2022" ? "2022-08" : alertYm);
+        const idx = DATA.months.indexOf(targetYm);
+        if (idx >= 0) state.monthIdx = idx;
+        refreshRegionDropdown();
+        switchTab("control");
+        renderAll();
+      });
+      gtBody.appendChild(tr);
+    });
+
+    const cm = DATA.cart_model || {};
+    const wf = cm.walkforward || {};
+    document.getElementById("cartAuditBody").innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;">
+        <div class="kpi-card"><div class="kpi-lbl">Feuille Risque Max</div><div class="kpi-val" style="color:var(--danger);">${cm.max_leaf_prob_pct || 0} %</div><div class="kpi-sub">Lift ${cm.top_leaf_lift || 1}× vs base (${cm.base_rates ? cm.base_rates.any_shock_pct : 0}%)</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Précision Walk-Forward</div><div class="kpi-val" style="color:var(--accent);">${wf.precision_high_risk_pct || 0} %</div><div class="kpi-sub">Hors-échantillon (${wf.n_oof_months || 0} mois)</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">ROC-AUC Walk-Forward</div><div class="kpi-val">${wf.roc_auc || 0.5}</div><div class="kpi-sub">Entraîné strictement sur &tau; &lt; année Y</div></div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;"><strong>Règles apprises sur l'historique réel (${cm.n_total || 0} observations) :</strong></div>
+      ${(cm.leaves || []).map(lf => `
+        <div class="why-bullet ${lf.p_any_pct >= 70 ? "lvl-high" : (lf.p_any_pct >= 45 ? "lvl-medium" : "lvl-low")}">
+          <strong>${lf.p_any_pct}% Choc Aval (${lf.k_any}/${lf.n_samples}) — ${lf.dominant_impact}</strong><br/>
+          <span style="font-size:11.5px;">${lf.rule_text}</span><br/>
+          <span style="font-size:11px;color:var(--muted);">Baisse des livraisons UE (&ge;20%) dans ${lf.p_vol_pct}% des cas (variation typique : ${lf.median_vol_chg_pct > 0 ? "+" : ""}${lf.median_vol_chg_pct}%) · Hausse du prix €/t (&ge;25%) dans ${lf.p_price_pct}% des cas (variation typique : ${lf.median_price_chg_pct > 0 ? "+" : ""}${lf.median_price_chg_pct}%)</span>
+        </div>
+      `).join("")}
+    `;
+  }
+
+  // --- Export Fiche d'Enquête PDF ---
+  document.getElementById("exportPdfBtn").addEventListener("click", () => {
+    const ym = DATA.months[state.monthIdx];
+    const mSeries = DATA.series[state.mineral];
+    const risk = mSeries.risk_score[state.monthIdx] ?? 0;
+    const conf = mSeries.confidence[state.monthIdx] ?? 0;
+    const al = mSeries.alert_level[state.monthIdx];
+    const deliv = mSeries.eu_delivered_tonnes[state.monthIdx];
+    const expD = mSeries.eu_expected_tonnes[state.monthIdx];
+    const pr = mSeries.eu_unit_price_eur_t ? mSeries.eu_unit_price_eur_t[state.monthIdx] : null;
+    const sh = mSeries.eu_china_share_pct ? mSeries.eu_china_share_pct[state.monthIdx] : null;
+    const dossier = mSeries.dossiers[state.monthIdx];
+    const trace = mSeries.cart_trace[state.monthIdx] || { leaf_id: 0 };
+    const leaf = LEAF_BY_ID[trace.leaf_id] || DATA.cart_model.leaves[0];
+    let deltaStr = "";
+    if (deliv !== null && expD && expD > 0) {
+      const pct = ((deliv - expD) / expD) * 100;
+      deltaStr = ` (${pct >= 0 ? "+" : ""}${pct.toFixed(0)} % vs médiane)`;
+    }
+
+    const topCn = DATA.facilities.filter(f => f.mineral === state.mineral && f.is_china).sort((a, b) => (b.scores[state.monthIdx] || 0) - (a.scores[state.monthIdx] || 0)).slice(0, 5);
+    const topAlt = DATA.facilities.filter(f => f.mineral === state.mineral && !f.is_china).sort((a, b) => (a.scores[state.monthIdx] || 0) - (b.scores[state.monthIdx] || 0)).slice(0, 4);
+    const headlines = (mSeries.headlines && mSeries.headlines[ym]) ? mSeries.headlines[ym] : [];
+    let savedChecks = {};
+    try { savedChecks = JSON.parse(localStorage.getItem(`sc_sentinel_chk_${state.mineral}_${ym}`) || "{}"); } catch (e) {}
+
+    const w = window.open("", "_blank", "width=940,height=1050");
+    if (!w) { alert("Autorisez l'ouverture de fenêtre pop-up pour imprimer en PDF."); return; }
+    w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Fiche SC Sentinel v3 — ${state.mineral} (${ym})</title>
+      <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; color:#111827; margin:20px 28px; line-height:1.42; font-size:12px; }
+        .top { display:flex; justify-content:space-between; border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:12px; }
+        .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
+        .box { border:1px solid #cbd5e1; border-radius:7px; padding:8px 10px; background:#f8fafc; }
+        .big { font-size:19px; font-weight:800; margin-top:2px; }
+        h2 { font-size:13px; margin:12px 0 5px 0; border-bottom:1px solid #e2e8f0; padding-bottom:2px; }
+        table { width:100%; border-collapse:collapse; font-size:11px; }
+        th, td { border-bottom:1px solid #e2e8f0; padding:4px 6px; text-align:left; }
+        th { background:#f1f5f9; }
+        ul { margin:4px 0; padding-left:18px; }
+        @media print { .no-print { display:none; } body { margin:10mm; } }
+      </style></head><body>
+      <div class="no-print" style="text-align:right;margin-bottom:10px;"><button onclick="window.print()" style="padding:7px 14px;background:#0284c7;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer;">🖨️ Imprimer / Enregistrer PDF</button></div>
+      <div class="top">
+        <div>
+          <div style="font-size:10.5px;color:#475569;font-weight:700;">SUPPLY CHAIN SENTINEL v3 · FICHE D'ENQUÊTE ACHETEUR</div>
+          <h1 style="margin:2px 0;font-size:19px;">Filière ${state.mineral} — Période ${ym}</h1>
+          <div>Diagnostic : <b>${dossier.dominant_cause}</b> · Statut : <b>${al}</b></div>
+        </div>
+        <div style="text-align:right;font-size:11px;color:#64748b;">Généré le ${new Date().toLocaleDateString("fr-FR")}<br/>Part Chine UE : <b>${sh !== null ? sh.toFixed(1) + " %" : "N/D"}</b></div>
+      </div>
+      <div class="grid4">
+        <div class="box"><div style="font-size:10.5px;color:#475569;">Note Risque Amont</div><div class="big">${risk.toFixed(1)} / 100</div><div>Confiance Noisy-OR : <b>${conf.toFixed(2)}</b></div></div>
+        <div class="box"><div style="font-size:10.5px;color:#475569;">Arbre CART (Choc 1–3m)</div><div class="big">${leaf.p_any_pct} % (${leaf.k_any}/${leaf.n_samples})</div><div>Vol: ${leaf.p_vol_pct}% · Prix: ${leaf.p_price_pct}%</div></div>
+        <div class="box"><div style="font-size:10.5px;color:#475569;">Livraisons UE (Eurostat)</div><div class="big">${deliv !== null ? deliv.toFixed(1) + " t" : "N/D"}</div><div>${deltaStr}</div></div>
+        <div class="box"><div style="font-size:10.5px;color:#475569;">Prix Unitaire UE</div><div class="big">${pr ? Math.round(pr).toLocaleString("fr-FR") + " €/t" : "N/D"}</div><div>Eurostat VALUE / QTY</div></div>
+      </div>
+      <h2>1. Règle CART active &amp; Explication du score (Énergie ${dossier.contributions.energy_pct}% · Sat ${dossier.contributions.sat_pct}% · Ports ${dossier.contributions.port_pct}% · Presse ${dossier.contributions.press_pct}% · Corrob. ${dossier.contributions.corrob_pct}%)</h2>
+      <div style="background:#f1f5f9;padding:6px 9px;border-radius:5px;margin-bottom:6px;"><b>${leaf.dominant_impact} :</b> ${leaf.rule_text}</div>
+      <ul>${dossier.why_bullets.map(b => `<li><b>${b.sensor} :</b> ${b.text}</li>`).join("")}</ul>
+      <h2>2. Top 5 sites chinois exposés &amp; Top 4 alternatives Hors-Chine (${ym})</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <table><thead><tr><th>Sites Chine exposés</th><th>Province</th><th>Note</th></tr></thead><tbody>${topCn.map(f => `<tr><td>${f.name}</td><td>${f.province}</td><td><b>${f.scores[state.monthIdx]}/100</b></td></tr>`).join("")}</tbody></table>
+        <table><thead><tr><th>Alternatives Hors-Chine</th><th>Pays</th><th>Note</th></tr></thead><tbody>${topAlt.map(f => `<tr><td>${f.name}</td><td>${f.country}</td><td><b>${f.scores[state.monthIdx]}/100</b></td></tr>`).join("")}</tbody></table>
+      </div>
+      <h2>3. Sources Presse Google News &amp; Checklist Acheteur</h2>
+      ${headlines.length ? `<ul>${headlines.map(a => `<li><b>[${Math.round(a.prob * 100)}% ${a.category}]</b> ${a.title} — <em>${a.publisher} (${a.date})</em></li>`).join("")}</ul>` : ""}
+      <ul>${dossier.checklist.map((t, i) => `<li>${savedChecks[i] ? "☑" : "☐"} ${t}</li>`).join("")}</ul>
+    </body></html>`);
+    w.document.close();
+  });
+
+  // --- Rendu Global ---
+  function renderAll() {
+    const ym = DATA.months[state.monthIdx];
+    const mSeries = DATA.series[state.mineral];
+
+    document.getElementById("monthLabel").textContent = ym;
+    slider.value = state.monthIdx;
+    document.querySelectorAll(".metal-pill").forEach(b => b.classList.toggle("active", b.dataset.mineral === state.mineral));
+    document.querySelectorAll(".crisis-chip").forEach(b => b.classList.toggle("active", b.dataset.scId === state.activeShortcutId));
+
+    const scObj = DATA.shortcuts.find(s => s.id === state.activeShortcutId);
+    const banner = document.getElementById("storyBanner");
+    if (scObj) {
+      banner.style.display = "block";
+      document.getElementById("storyTitle").textContent = scObj.title;
+      document.getElementById("storyText").textContent = scObj.summary;
+    } else banner.style.display = "none";
+
+    const risk = mSeries.risk_score[state.monthIdx] ?? 0;
+    const conf = mSeries.confidence[state.monthIdx] ?? 0;
+    const al = mSeries.alert_level[state.monthIdx] || "CALME";
+    const nCor = mSeries.corroborating_sources[state.monthIdx] ?? 0;
+    const deliv = mSeries.eu_delivered_tonnes[state.monthIdx];
+    const expD = mSeries.eu_expected_tonnes[state.monthIdx];
+    const pr = mSeries.eu_unit_price_eur_t ? mSeries.eu_unit_price_eur_t[state.monthIdx] : null;
+    const sh = mSeries.eu_china_share_pct ? mSeries.eu_china_share_pct[state.monthIdx] : null;
+    const trace = (mSeries.cart_trace && mSeries.cart_trace[state.monthIdx]) || { leaf_id: 0 };
+    const leaf = LEAF_BY_ID[trace.leaf_id] || (DATA.cart_model && DATA.cart_model.leaves ? DATA.cart_model.leaves[0] : null);
+
+    // Dernier mois Eurostat disponible si le mois sélectionné (ex. 2026-10) est encore dans le délai de 45 jours
+    let lastEuIdx = state.monthIdx;
+    while (lastEuIdx >= 0 && (mSeries.eu_delivered_tonnes[lastEuIdx] === null || mSeries.eu_delivered_tonnes[lastEuIdx] === undefined)) {
+      lastEuIdx -= 1;
+    }
+
+    const kpiRiskEl = document.getElementById("kpiRisk");
+    kpiRiskEl.textContent = `${risk.toFixed(1)} / 100`;
+    kpiRiskEl.style.color = scoreColor(risk);
+    const badge = document.getElementById("alertBadge");
+    badge.textContent = al; badge.className = `badge-status st-${al}`;
+
+    if (leaf) {
+      const kp = document.getElementById("kpiCartProb");
+      kp.textContent = `${leaf.p_any_pct} %`;
+      kp.style.color = scoreColor(leaf.p_any_pct);
+      document.getElementById("kpiCartSplit").innerHTML = `Baisse livr. : <b>${leaf.p_vol_pct}%</b> · Hausse prix : <b style="color:var(--gold);">${leaf.p_price_pct}%</b>`;
+    }
+
+    document.getElementById("kpiConf").textContent = conf.toFixed(2);
+    document.getElementById("kpiCorrob").textContent = `${nCor} / 4 capteurs en alerte`;
+
+    const delDeltaEl = document.getElementById("kpiDelivDelta");
+    if (deliv !== null && deliv !== undefined) {
+      document.getElementById("kpiDelivered").textContent = `${deliv.toFixed(1)} t`;
+      if (expD && expD > 0) {
+        const pct = ((deliv - expD) / expD) * 100;
+        delDeltaEl.innerHTML = `<b style="color:${pct >= 0 ? "var(--ok)" : "var(--danger)"};">${pct >= 0 ? "+" : ""}${pct.toFixed(0)} % vs médiane</b>`;
+      } else delDeltaEl.textContent = "Eurostat Comext";
+    } else if (lastEuIdx >= 0) {
+      const dLast = mSeries.eu_delivered_tonnes[lastEuIdx];
+      document.getElementById("kpiDelivered").textContent = `${dLast.toFixed(1)} t`;
+      delDeltaEl.textContent = `Dernier publié : ${DATA.months[lastEuIdx]} (lag 45 j)`;
+    } else {
+      document.getElementById("kpiDelivered").textContent = "N/D";
+      delDeltaEl.textContent = "Délai Eurostat ~45 j";
+    }
+
+    const showPr = (pr !== null && pr !== undefined) ? pr : (lastEuIdx >= 0 && mSeries.eu_unit_price_eur_t ? mSeries.eu_unit_price_eur_t[lastEuIdx] : null);
+    const showSh = (sh !== null && sh !== undefined) ? sh : (lastEuIdx >= 0 && mSeries.eu_china_share_pct ? mSeries.eu_china_share_pct[lastEuIdx] : null);
+    document.getElementById("kpiPrice").textContent = showPr ? `${Math.round(showPr).toLocaleString("fr-FR")} €/t` : "N/D";
+    document.getElementById("kpiChinaShare").textContent = showSh !== null && showSh !== undefined
+      ? `Part Chine : ${showSh.toFixed(1)} %${pr === null && lastEuIdx >= 0 ? ` (${DATA.months[lastEuIdx]})` : ""}`
+      : "Eurostat Comext";
+    document.getElementById("euLabelSpan").textContent = mSeries.eu_delivered_label || "";
+
+    renderMapMarkers();
+    if (state.selectedSiteId) {
+      const f = DATA.facilities.find(x => x.id === state.selectedSiteId);
+      if (f) renderQuickSiteInspector(f);
+    }
+    drawDualCharts();
+    renderDossierTab();
+    renderSourcingTab();
+  }
+
+  window.addEventListener("resize", () => {
+    drawDualCharts();
+    if (state.selectedSiteId) {
+      const f = DATA.facilities.find(x => x.id === state.selectedSiteId);
+      if (f) renderQuickSiteInspector(f);
+    }
+  });
+
+  try {
+    renderValidationTabOnce();
+    refreshRegionDropdown();
+    applyTheme(state.theme);
+    renderAll();
+  } catch (err) {
+    console.error("SC Sentinel init error:", err);
+    const sb = document.getElementById("storyBanner");
+    if (sb) {
+      sb.style.display = "block";
+      document.getElementById("storyTitle").textContent = "Erreur de chargement — essayez Ctrl + Shift + R (vider le cache navigateur)";
+      document.getElementById("storyText").textContent = String(err);
+    }
+  }
+})();
+</script>
+</body>
+</html>

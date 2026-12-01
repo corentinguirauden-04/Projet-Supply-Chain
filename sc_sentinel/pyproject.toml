@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sc-sentinel-pipeline"
+version = "0.2.0"
+description = "Pipeline de recherche pour étudier le lien entre énergie et chaîne d'approvisionnement du tungstène en Chine"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Projet Supply Chain – ENPC" }]
+dependencies = [
+  "pandas>=2.1",
+  "numpy>=1.26",
+  "requests>=2.31",
+  "scipy>=1.11",
+  "PyYAML>=6.0",
+  "matplotlib>=3.8"
+]
+
+[project.optional-dependencies]
+geo = ["geopandas>=0.14", "pyogrio>=0.7", "shapely>=2.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+sc-sentinel = "sc_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

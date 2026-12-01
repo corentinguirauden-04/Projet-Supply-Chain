@@ -1,0 +1,8 @@
+﻿target_name,portid,portname,country,iso3,lat,lon,role,linked_minerals,vessel_count_total
+Xiamen,port1404,Xiamen,China,CHN,24.46593394,118.0205536,china_export,"Tungsten,Dysprosium",7761
+Tianjin,port1297,Tianjin Xin Gang,China,CHN,38.9397259,117.7336149,china_export,"Magnesium,Dysprosium",11678
+Qingdao,port1069,Qingdao Port,China,CHN,36.02677905,120.2226181,china_export,"Magnesium,Tungsten",11381
+Guangzhou,port425,Guangzhou (Nansha),China,CHN,23.02754052,113.4836,china_export,"Tungsten,Dysprosium",9654
+Rotterdam,port1114,Rotterdam,The Netherlands,NLD,51.92228121,4.215144967,eu_import,"Tungsten,Magnesium,Dysprosium",32584
+Antwerp,port57,Antwerp,Belgium,BEL,51.27935494,4.317802311,eu_import,"Tungsten,Magnesium,Dysprosium",22760
+Hamburg,port446,Hamburg,Germany,DEU,53.51640056,9.964294338,eu_import,"Tungsten,Magnesium,Dysprosium",6740

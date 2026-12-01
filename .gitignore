@@ -1,0 +1,24 @@
+# Python & environnements
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.env
+
+# Journaux & fichiers temporaires locaux
+logs/
+*.log
+*_latest.csv
+~$*.xlsx
+.DS_Store
+Thumbs.db
+
+# Ancien dossier local renommé (remplacé par sc_sentinel/)
+tungsten_energy_pipeline/
+
+# Caches bruts volumineux (reproductibles via le CLI open-data)
+sc_sentinel/data/raw/satellite/stac_cache/
+sc_sentinel/data/raw/news_cache/
+sc_sentinel/data/raw/portwatch/

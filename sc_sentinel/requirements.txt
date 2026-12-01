@@ -1,0 +1,8 @@
+pandas>=2.1
+numpy>=1.26
+requests>=2.31
+scipy>=1.11
+PyYAML>=6.0
+matplotlib>=3.8
+pytest>=8.0
+# Pour la lecture du GDB USGS : pip install -e ".[geo]" (geopandas, pyogrio, shapely)

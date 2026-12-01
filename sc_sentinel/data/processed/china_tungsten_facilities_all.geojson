@@ -1,0 +1,1706 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.36,
+          25.83
+        ]
+      },
+      "properties": {
+        "id": "FAC-0080",
+        "name": "China RE Jinlong (Changting)",
+        "mineral": "Dysprosium",
+        "province": "Fujian",
+        "grid_operator": "SGCC",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.79,
+          23.14
+        ]
+      },
+      "properties": {
+        "id": "FAC-0078",
+        "name": "Deqing Xingbang Rare Earth New Materials",
+        "mineral": "Dysprosium",
+        "province": "Guangdong",
+        "grid_operator": "CSG",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.89,
+          24.56
+        ]
+      },
+      "properties": {
+        "id": "FAC-0076",
+        "name": "Guangdong Fuyuan Rare Earth",
+        "mineral": "Dysprosium",
+        "province": "Guangdong",
+        "grid_operator": "CSG",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.26,
+          23.13
+        ]
+      },
+      "properties": {
+        "id": "FAC-0075",
+        "name": "Guangzhou Jianfeng Rare Earth",
+        "mineral": "Dysprosium",
+        "province": "Guangdong",
+        "grid_operator": "CSG",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.21,
+          24.06
+        ]
+      },
+      "properties": {
+        "id": "FAC-0079",
+        "name": "NFC Southern (Xinfeng) Rare Earth",
+        "mineral": "Dysprosium",
+        "province": "Guangdong",
+        "grid_operator": "CSG",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.06,
+          23.68
+        ]
+      },
+      "properties": {
+        "id": "FAC-0077",
+        "name": "Qingyuan Jiahe Rare Metals",
+        "mineral": "Dysprosium",
+        "province": "Guangdong",
+        "grid_operator": "CSG",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.55,
+          24.41
+        ]
+      },
+      "properties": {
+        "id": "FAC-0065",
+        "name": "China RE Guangxi Jinyuan New Materials",
+        "mineral": "Dysprosium",
+        "province": "Guangxi",
+        "grid_operator": "CSG",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.36,
+          22.38
+        ]
+      },
+      "properties": {
+        "id": "FAC-0066",
+        "name": "Guangxi Guosheng Rare Earth New Materials",
+        "mineral": "Dysprosium",
+        "province": "Guangxi",
+        "grid_operator": "CSG",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.28,
+          23.48
+        ]
+      },
+      "properties": {
+        "id": "FAC-0067",
+        "name": "Guangxi Yuxiao Xijun Functional RE Materials",
+        "mineral": "Dysprosium",
+        "province": "Guangxi",
+        "grid_operator": "CSG",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.61,
+          26.42
+        ]
+      },
+      "properties": {
+        "id": "FAC-0068",
+        "name": "China RE (Yongzhou) Rare Earth New Materials",
+        "mineral": "Dysprosium",
+        "province": "Hunan",
+        "grid_operator": "SGCC",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.94,
+          28.23
+        ]
+      },
+      "properties": {
+        "id": "FAC-0069",
+        "name": "Hunan Rare Earth Metal Materials Research Institute",
+        "mineral": "Dysprosium",
+        "province": "Hunan",
+        "grid_operator": "SGCC",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.03,
+          24.76
+        ]
+      },
+      "properties": {
+        "id": "FAC-0057",
+        "name": "Dingnan Dahua New Material Resources",
+        "mineral": "Dysprosium",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.79,
+          24.91
+        ]
+      },
+      "properties": {
+        "id": "FAC-0059",
+        "name": "Ganzhou RE (Longnan) Nonferrous Metals",
+        "mineral": "Dysprosium",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.79,
+          24.91
+        ]
+      },
+      "properties": {
+        "id": "FAC-0058",
+        "name": "Ganzhou Rare Earth Longnan Smelting & Separation",
+        "mineral": "Dysprosium",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.85,
+          28.68
+        ]
+      },
+      "properties": {
+        "id": "FAC-0062",
+        "name": "Jiangxi Jinshiji New Material",
+        "mineral": "Dysprosium",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.39,
+          25.13
+        ]
+      },
+      "properties": {
+        "id": "FAC-0061",
+        "name": "Jiangxi Mingda Functional Materials",
+        "mineral": "Dysprosium",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.79,
+          24.91
+        ]
+      },
+      "properties": {
+        "id": "FAC-0060",
+        "name": "Longnan Heli Rare Earth Smelting",
+        "mineral": "Dysprosium",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.79,
+          24.91
+        ]
+      },
+      "properties": {
+        "id": "FAC-0063",
+        "name": "Longnan Longyi Heavy Rare Earth Technology",
+        "mineral": "Dysprosium",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.53,
+          24.74
+        ]
+      },
+      "properties": {
+        "id": "FAC-0064",
+        "name": "Quannan New Resources Rare Earth",
+        "mineral": "Dysprosium",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Rare-earth separation / smelting",
+        "status": "Listed in Chinese RE Group 2024 roster; 2026 status unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_dysprosium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.87,
+          31.6
+        ]
+      },
+      "properties": {
+        "id": "FAC-0116",
+        "name": "Baowu Magnesium — Chaohu",
+        "mineral": "Magnesium",
+        "province": "Anhui",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Commercial group; site-level current output not verified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.85,
+          30.64
+        ]
+      },
+      "properties": {
+        "id": "FAC-0118",
+        "name": "Baowu associate Anhui Baomei — Qingyang",
+        "mineral": "Magnesium",
+        "province": "Anhui",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Ramping during 2026",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.83,
+          28.13
+        ]
+      },
+      "properties": {
+        "id": "FAC-0142",
+        "name": "Zunyi Titanium — Chumi",
+        "mineral": "Magnesium",
+        "province": "Guizhou",
+        "grid_operator": "CSG",
+        "facility_stage": "Electrolytic Mg / titanium integration",
+        "status": "USGS listed; current virgin/regenerated split unknown",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.98,
+          31.6
+        ]
+      },
+      "properties": {
+        "id": "FAC-0117",
+        "name": "Baowu Magnesium — Nanjing area",
+        "mineral": "Magnesium",
+        "province": "Jiangsu",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS 2026 location; plant type/assignment check",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.43,
+          41.95
+        ]
+      },
+      "properties": {
+        "id": "FAC-0124",
+        "name": "Century Sunshine / REMT — Baishan",
+        "mineral": "Magnesium",
+        "province": "Jilin",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Historical; current plant output uncertain",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.23,
+          38.49
+        ]
+      },
+      "properties": {
+        "id": "FAC-0144",
+        "name": "Ningxia Huiye Magnesium",
+        "mineral": "Magnesium",
+        "province": "Ningxia",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Bankruptcy/liquidation; successor unknown",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.1,
+          36.42
+        ]
+      },
+      "properties": {
+        "id": "FAC-0143",
+        "name": "Qinghai Salt Lake Magnesium — Qarhan",
+        "mineral": "Magnesium",
+        "province": "Qinghai",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Trials/projects; commercial output unclear 2026",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.07,
+          39.03
+        ]
+      },
+      "properties": {
+        "id": "FAC-0133",
+        "name": "Fugu Jingfu Coal Chemical",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.97,
+          39.3
+        ]
+      },
+      "properties": {
+        "id": "FAC-0127",
+        "name": "Fugu Jinwantong Magnesium",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Maintenance shutdown reported Mar 2026; restart not verified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.78,
+          39.2
+        ]
+      },
+      "properties": {
+        "id": "FAC-0134",
+        "name": "Fugu Taida Coal Chemical — Miaogoumen",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.97,
+          39.3
+        ]
+      },
+      "properties": {
+        "id": "FAC-0128",
+        "name": "Fugu Xintian Magnesium Alloy",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.95,
+          39.08
+        ]
+      },
+      "properties": {
+        "id": "FAC-0122",
+        "name": "Fugu Yide Magnesium Alloy — Guojiawan",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Operating; Dec 2025 site visit",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.07,
+          39.03
+        ]
+      },
+      "properties": {
+        "id": "FAC-0129",
+        "name": "Fugu Yihe Magnesium",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.07,
+          39.03
+        ]
+      },
+      "properties": {
+        "id": "FAC-0130",
+        "name": "Fugu Yufeng Magnesium",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Resumption reported since Nov 2023; 2026 unknown",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.94,
+          34.27
+        ]
+      },
+      "properties": {
+        "id": "FAC-0155",
+        "name": "Magontec — Xi’an",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Downstream processing",
+        "status": "Operating; NOT primary smelting",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.07,
+          39.03
+        ]
+      },
+      "properties": {
+        "id": "FAC-0135",
+        "name": "Shaanxi Fugu Zhongxin",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.97,
+          39.3
+        ]
+      },
+      "properties": {
+        "id": "FAC-0132",
+        "name": "Shaanxi Haotian — Xinmin",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.82,
+          39.19
+        ]
+      },
+      "properties": {
+        "id": "FAC-0131",
+        "name": "Shaanxi Sanxin Group — Sandaogou",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.07,
+          39.03
+        ]
+      },
+      "properties": {
+        "id": "FAC-0126",
+        "name": "Shaanxi Tianyu — Laogaochuanzhen",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Historically established; current output uncertain",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5,
+          38.83
+        ]
+      },
+      "properties": {
+        "id": "FAC-0137",
+        "name": "Shenmu Xinqing",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.07,
+          39.03
+        ]
+      },
+      "properties": {
+        "id": "FAC-0136",
+        "name": "Yulin Tianlong Magnesium — Gaoshiya",
+        "mineral": "Magnesium",
+        "province": "Shaanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.26,
+          38.73
+        ]
+      },
+      "properties": {
+        "id": "FAC-0119",
+        "name": "Baowu Wutai magnesium expansion",
+        "mineral": "Magnesium",
+        "province": "Shanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Planned/approvals; not verified operational",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.35,
+          35.48
+        ]
+      },
+      "properties": {
+        "id": "FAC-0121",
+        "name": "Shanxi Bada Magnesium",
+        "mineral": "Magnesium",
+        "province": "Shanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Operating; plant visit Jan 2026",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.31,
+          35.28
+        ]
+      },
+      "properties": {
+        "id": "FAC-0123",
+        "name": "Shanxi Regal Advanced Material",
+        "mineral": "Magnesium",
+        "province": "Shanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Current primary output unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.67,
+          35.3
+        ]
+      },
+      "properties": {
+        "id": "FAC-0139",
+        "name": "Shanxi Wulong Investment — Yuanqu",
+        "mineral": "Magnesium",
+        "province": "Shanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.35,
+          35.48
+        ]
+      },
+      "properties": {
+        "id": "FAC-0120",
+        "name": "Shanxi Yinguang Huasheng Magnesium",
+        "mineral": "Magnesium",
+        "province": "Shanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Established; 2026 output unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.55,
+          37.87
+        ]
+      },
+      "properties": {
+        "id": "FAC-0140",
+        "name": "Taiyuan Tongxiang Magnesium Metal",
+        "mineral": "Magnesium",
+        "province": "Shanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.55,
+          37.87
+        ]
+      },
+      "properties": {
+        "id": "FAC-0141",
+        "name": "Taiyuan Yiwei Magnesium",
+        "mineral": "Magnesium",
+        "province": "Shanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.35,
+          35.48
+        ]
+      },
+      "properties": {
+        "id": "FAC-0138",
+        "name": "Wenxi Biyun Magnesium",
+        "mineral": "Magnesium",
+        "province": "Shanxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "USGS listed; operation not reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          93.51,
+          42.83
+        ]
+      },
+      "properties": {
+        "id": "FAC-0125",
+        "name": "Century Sunshine / REMT — Hami",
+        "mineral": "Magnesium",
+        "province": "Xinjiang",
+        "grid_operator": "SGCC",
+        "facility_stage": "Primary smelting",
+        "status": "Temporarily suspended Aug 2026",
+        "coordinate_quality": "approximate",
+        "facility_origin": "extra_inventory:user_china_magnesium_facilities"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.42,
+          25.05
+        ]
+      },
+      "properties": {
+        "id": "FAC-0008",
+        "name": "Fujian Ganmin Rare Metals",
+        "mineral": "Tungsten",
+        "province": "Fujian",
+        "grid_operator": "SGCC",
+        "facility_stage": "Smelting / FeW",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.02,
+          25.08
+        ]
+      },
+      "properties": {
+        "id": "FAC-0009",
+        "name": "Fujian Xinlu Tungsten",
+        "mineral": "Tungsten",
+        "province": "Fujian",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.42,
+          25.05
+        ]
+      },
+      "properties": {
+        "id": "FAC-0025",
+        "name": "Shinwon Tungsten (Fujian Shanghang)",
+        "mineral": "Tungsten",
+        "province": "Fujian",
+        "grid_operator": "SGCC",
+        "facility_stage": "Smelting / FeW",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.98,
+          24.48
+        ]
+      },
+      "properties": {
+        "id": "FAC-0027",
+        "name": "Xiamen Jialu Metal Industry / Xiamen Tungsten HC",
+        "mineral": "Tungsten",
+        "province": "Fujian",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.98,
+          24.48
+        ]
+      },
+      "properties": {
+        "id": "FAC-0028",
+        "name": "Xiamen Tungsten Haicang Branch",
+        "mineral": "Tungsten",
+        "province": "Fujian",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.63,
+          23.68
+        ]
+      },
+      "properties": {
+        "id": "FAC-0013",
+        "name": "Guangdong Xianglu Tungsten",
+        "mineral": "Tungsten",
+        "province": "Guangdong",
+        "grid_operator": "CSG",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.55,
+          24.41
+        ]
+      },
+      "properties": {
+        "id": "FAC-0007",
+        "name": "CNMX Guangxi PGMA",
+        "mineral": "Tungsten",
+        "province": "Guangxi",
+        "grid_operator": "CSG",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.62,
+          33.78
+        ]
+      },
+      "properties": {
+        "id": "FAC-0005",
+        "name": "China Molybdenum Tungsten (CMOC)",
+        "mineral": "Tungsten",
+        "province": "Henan",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.5,
+          33.92
+        ]
+      },
+      "properties": {
+        "id": "USGS-W-MINE-01",
+        "name": "Sandaozhuang Mine",
+        "mineral": "Tungsten",
+        "province": "Henan",
+        "grid_operator": "SGCC",
+        "facility_stage": "Mine, WO3 in concentrate",
+        "status": "USGS mine pilot; verify latest operating status",
+        "coordinate_quality": "to_verify",
+        "facility_origin": "USGS OFR 2026-1018 pilot mines"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.22,
+          28.37
+        ]
+      },
+      "properties": {
+        "id": "FAC-0003",
+        "name": "Anhua County Tiangong Jinyuan Alloy Materials",
+        "mineral": "Tungsten",
+        "province": "Hunan",
+        "grid_operator": "SGCC",
+        "facility_stage": "Smelting / FeW",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.54,
+          26.79
+        ]
+      },
+      "properties": {
+        "id": "FAC-0004",
+        "name": "Chaling County Dadi Tungsten Industry",
+        "mineral": "Tungsten",
+        "province": "Hunan",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.39,
+          28.46
+        ]
+      },
+      "properties": {
+        "id": "FAC-0014",
+        "name": "Hunan Chenzhou Mining",
+        "mineral": "Tungsten",
+        "province": "Hunan",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.95,
+          27.08
+        ]
+      },
+      "properties": {
+        "id": "FAC-0056",
+        "name": "Hunan Chuangda Vanadium Tungsten",
+        "mineral": "Tungsten",
+        "province": "Hunan",
+        "grid_operator": "SGCC",
+        "facility_stage": "Refining",
+        "status": "Listed; current operation unverified",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.87,
+          27.23
+        ]
+      },
+      "properties": {
+        "id": "FAC-0015",
+        "name": "Hunan Jintai New Material",
+        "mineral": "Tungsten",
+        "province": "Hunan",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.03,
+          25.8
+        ]
+      },
+      "properties": {
+        "id": "FAC-0016",
+        "name": "Hunan Shizhuyuan — Chenzhou Tungsten Products",
+        "mineral": "Tungsten",
+        "province": "Hunan",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.68,
+          25.56
+        ]
+      },
+      "properties": {
+        "id": "FAC-0029",
+        "name": "Zhongxiang Tungsten",
+        "mineral": "Tungsten",
+        "province": "Hunan",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.31,
+          25.68
+        ]
+      },
+      "properties": {
+        "id": "FAC-0006",
+        "name": "Chongyi Zhangyuan Tungsten",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.33,
+          25.47
+        ]
+      },
+      "properties": {
+        "id": "USGS-W-MINE-03",
+        "name": "Dangping Mine",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Mine, WO3 in concentrate",
+        "status": "USGS mine pilot; verify latest operating status",
+        "coordinate_quality": "to_verify",
+        "facility_origin": "USGS OFR 2026-1018 pilot mines"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.93,
+          25.83
+        ]
+      },
+      "properties": {
+        "id": "FAC-0010",
+        "name": "Ganzhou Grand Sea Tungsten",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.93,
+          25.83
+        ]
+      },
+      "properties": {
+        "id": "FAC-0011",
+        "name": "Ganzhou Huaxing Tungsten Products",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.0,
+          25.86
+        ]
+      },
+      "properties": {
+        "id": "FAC-0012",
+        "name": "Ganzhou Jiangwu Ferrotungsten",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Smelting / FeW",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.93,
+          25.83
+        ]
+      },
+      "properties": {
+        "id": "FAC-0044",
+        "name": "H.C. Starck Tungsten — Ganzhou",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Downstream processing",
+        "status": "Production site in 2025/26; smelting not confirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.93,
+          25.83
+        ]
+      },
+      "properties": {
+        "id": "FAC-0017",
+        "name": "Jiangwu H.C. Starck Tungsten Products",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.37,
+          28.42
+        ]
+      },
+      "properties": {
+        "id": "FAC-0018",
+        "name": "Jiangxi Minmetals Gaoan Nonferrous Metals",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.37,
+          28.52
+        ]
+      },
+      "properties": {
+        "id": "FAC-0019",
+        "name": "Jiangxi Tonggu Non-ferrous Metallurgical & Chemical",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.37,
+          25.4
+        ]
+      },
+      "properties": {
+        "id": "FAC-0020",
+        "name": "Jiangxi Xianglu Tungsten",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.03,
+          24.76
+        ]
+      },
+      "properties": {
+        "id": "FAC-0021",
+        "name": "Jiangxi Xinsheng Tungsten Industry",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.54,
+          29.03
+        ]
+      },
+      "properties": {
+        "id": "FAC-0022",
+        "name": "Jiangxi Xiushui Ganbei Tungsten Industry",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.31,
+          25.68
+        ]
+      },
+      "properties": {
+        "id": "FAC-0023",
+        "name": "Jiangxi Yaosheng Tungsten",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.88,
+          24.71
+        ]
+      },
+      "properties": {
+        "id": "USGS-W-MINE-02",
+        "name": "Kuimeishan Mine",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Mine, WO3 in concentrate",
+        "status": "USGS mine pilot; verify latest operating status",
+        "coordinate_quality": "to_verify",
+        "facility_origin": "USGS OFR 2026-1018 pilot mines"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1,
+          29.26
+        ]
+      },
+      "properties": {
+        "id": "FAC-0026",
+        "name": "Wuning County Bingkun Tungsten",
+        "mineral": "Tungsten",
+        "province": "Jiangxi",
+        "grid_operator": "SGCC",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.7,
+          23.12
+        ]
+      },
+      "properties": {
+        "id": "FAC-0024",
+        "name": "Malipo Haiyu Tungsten",
+        "mineral": "Tungsten",
+        "province": "Yunnan",
+        "grid_operator": "CSG",
+        "facility_stage": "Concentrate refining",
+        "status": "Listed 2024; current operation not independently reconfirmed",
+        "coordinate_quality": "approximate",
+        "facility_origin": "user_inventory"
+      }
+    }
+  ]
+}
